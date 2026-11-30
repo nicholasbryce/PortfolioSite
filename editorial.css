@@ -23,3 +23,130 @@
 :root:not([data-theme=light]) [data-case="6"]{--case-accent:#6b6270;}
 /* Prevent intrinsic select widths from overflowing narrow screens. */
 .new-lab .panel,.new-lab .cols>div,.new-lab label{min-width:0;max-width:100%}.new-lab select{max-width:100%;min-width:0}.case-nav a{min-width:0;overflow-wrap:anywhere}figure.case-hero-art{margin-inline:0}.portfolio-case[data-style] .case-copy .eyebrow{color:var(--muted)}.atlas button.active,.atlas button:hover{background:var(--viz-selected,#224451);color:var(--viz-ink,#dce9ef)}
+
+.career-results {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+}
+.career-results div + div {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.career-results strong {
+  color: var(--accent);
+  display: block;
+  font-size: clamp(25px, 4vw, 46px);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+.career-results p { margin: 8px 0 0; }
+
+.lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  list-style: none;
+  padding: 0;
+}
+.lab-links a, .competency-evidence a { text-decoration: underline; }
+.competency-evidence {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 28px);
+}
+.evidence-table { overflow-x: auto; }
+.evidence-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.evidence-table caption { text-align: left; }
+.evidence-table th, .evidence-table td {
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.scenario-steps li { margin-block: 10px; }
+#world { scroll-margin-top: 75px; }
+
+.recruiter-home .hero {
+  min-height: 0;
+  padding-block: clamp(28px, 4vw, 56px);
+  gap: clamp(20px, 4vw, 56px);
+}
+.recruiter-home .hero h1 {
+  font-size: clamp(38px, 5.5vw, 72px);
+  letter-spacing: -.06em;
+}
+.recruiter-home .hero-panel {
+  background: transparent;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+}
+.recruiter-home .content-section,
+.recruiter-home .contact-section {
+  padding-block: clamp(28px, 4vw, 55px);
+}
+.recruiter-home .section-heading {
+  border: 0;
+  margin-bottom: 18px;
+  padding-top: 0;
+}
+.recruiter-home .section-heading h2,
+.recruiter-home .contact-inner h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  margin: 0;
+}
+.recruiter-home .selected-cases {
+  display: block;
+  border-top: 1px solid var(--line);
+}
+.recruiter-home .selected-cases .portfolio-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.selected-cases h3 { margin: 0; }
+.selected-cases h3 a:hover { text-decoration: underline; }
+.selected-cases p { margin: 4px 0 0; }
+.work-skill,
+.selected-cases div > p { color: var(--muted); }
+.work-skill { font-size: .875rem; }
+.recruiter-home .timeline-item { padding-block: 16px; }
+.recruiter-home .profile-details { padding-block: 12px; }
+.profile-details strong { margin-inline-end: .5em; }
+.text-link { text-decoration: underline; }
+.reading-details {
+  border-top: 1px solid var(--line);
+  margin-block: 16px;
+}
+.reading-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 12px;
+}
+.atlas-intro { max-width: 65ch; }
+.atlas-intro h2 { margin-bottom: 0; }
+.atlas-intro > p { margin-top: 6px; }
+@media (max-width: 600px) {
+  .recruiter-home .hero-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    padding: 14px 0 0;
+  }
+  .recruiter-home .career-results div + div {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .recruiter-home .selected-cases .portfolio-case {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

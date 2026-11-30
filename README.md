@@ -16,7 +16,7 @@ The first five retain the v10 shared enterprise engine. Enterprise Atlas connect
 The site shell supports dark/light mode. Case-specific analytical canvases intentionally keep their assigned paper or console palette in either site mode. All seven illustrations are local SVG concept drawings. The figures use illustrative example values, not measured employer results.
 
 ## Testing
-`python test_browser.py` tests the original five workbenches and shared atlas. `python test_new.py` tests new cases, theme controls, seven homepage link targets, SVG rendering and 390px viewport page widths. Requires Python Playwright and Chromium (default /usr/bin/chromium). Both suites passed in Chromium. The environment blocks localhost/file navigation, so tests inline packaged resources, rather than certify actual hosted navigation. No Firefox/Safari or production deployment test was performed. Tests omit external fonts.
+`python test_browser.py` tests the original five workbenches and shared atlas. `python test_new.py` tests new cases, theme controls, seven homepage link targets, SVG rendering and 390px viewport page widths. Requires Python Playwright and Chromium (default /usr/bin/chromium). These suites cover the workbenches and case navigation. The environment blocks localhost/file navigation, so tests inline packaged resources, rather than certify actual hosted navigation. No Firefox/Safari or production deployment test was performed. Tests omit external fonts.
 
 The old v10 build scripts and unused PNGs are excluded from this deployment package so they cannot overwrite the updated pages. The original v10 ZIP remains unchanged.
 
@@ -24,3 +24,7 @@ Light-default update: new visitors start in light mode; saved theme preferences 
 
 ## v12 — Cartographic Enterprise Atlas
 Based on v11-light. Open `lab.html` or follow the Atlas link from the homepage. The new map is a metaphorical navigation layer, not a geographic or exhaustive dependency model. Its alert states, record trace, and survey totals derive from the existing in-memory shared engine. The architecture view reveals five conceptual layers. Three fault scenarios mutate the existing state and invalidate release as before. The two AI annexes remain independent simulations, explicitly labelled. The seven case-study pages remain unchanged. Light mode is default; saved preferences persist. The Atlas paper canvas retains its own design in either outer theme. Tests: `python test_browser.py` and `python test_atlas.py` (Chromium DOM tests with packaged assets inlined). Mobile width checked at 390px; actual hosting and other browsers not tested.
+
+## AI and automation business analyst edition
+
+The homepage features professional results and three selected cases. Each case puts analyst evidence before the demo. Enterprise Atlas includes a guided batch-release scenario using its five shared workbenches and audit history.

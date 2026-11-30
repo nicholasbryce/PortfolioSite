@@ -15,12 +15,18 @@ with sync_playwright() as p:
   viewport=page.viewport_size;page.close();page=b.new_page(viewport=viewport,accept_downloads=True);page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(5000);page.route("https://fonts.googleapis.com/**",lambda r:r.abort());page.route("https://fonts.gstatic.com/**",lambda r:r.abort())
   h=(root/f).read_text();h=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text()+'</script>',h);h=re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>'+ (root/m[1]).read_text()+'</style>',h);h=re.sub(r'@import[^\n]*;', '', h);h=re.sub(r'src="(preview-[^"]+\.svg)"',lambda m:'src="data:image/svg+xml;base64,'+base64.b64encode((root/m[1]).read_bytes()).decode()+'"',h);page.set_content(h,wait_until='domcontentloaded')
  def click(s):page.locator(s).click()
+ def open_demo():
+  assert page.locator('.case-demo').get_attribute('open') is None
+  click('.case-demo > summary')
+  assert page.locator('.case-demo').get_attribute('open') is not None
  def text(s):return page.locator(s).inner_text()
  def select(s,v):page.locator(s).select_option(str(v))
- load('index.html');assert page.locator('.portfolio-case').count()==7
+ load('index.html')
+ assert page.locator('.selected-cases h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == ['case-process.html','case-intelligence.html','case-requirements.html']
+ assert page.locator('#labs a[href="lab.html"]').count()==1
  for f in ['data','process','intelligence','requirements','finance','agent','retrieval']:
-  load('index.html');assert page.locator(f'.case-image[href="case-{f}.html"]').count()==1;load(f'case-{f}.html');assert page.locator('.case-hero-art img').evaluate('(el)=>el.complete && el.naturalWidth>0');click('#theme');click('#theme');print('PASS link target, artwork, theme:',f)
- load('case-agent.html');assert page.locator('#execute').is_disabled();click('#advance');click('#advance');assert page.locator('#execute').is_disabled();click('#approve');click('#execute');assert 'committed once' in text('#agent-status');click('#retry');assert 'Duplicate' in text('#agent-status');click('#restart');click('#advance');click('#advance');click('#approve');click('#execute');assert 'Duplicate' in text('#agent-status');assert page.locator('#experiment tbody tr').count()==1
+  load('index.html');assert page.locator(f'a[href="case-{f}.html"]').count()==1;load(f'case-{f}.html');assert page.locator('#evidence').count()==1;assert page.locator('.case-demo').get_attribute('open') is None;click('#theme');click('#theme');print('PASS link target, collapsed demo, theme:',f)
+ load('case-agent.html');open_demo();assert page.locator('#execute').is_disabled();click('#advance');click('#advance');assert page.locator('#execute').is_disabled();click('#approve');click('#execute');assert 'committed once' in text('#agent-status');click('#retry');assert 'Duplicate' in text('#agent-status');click('#restart');click('#advance');click('#advance');click('#approve');click('#execute');assert 'Duplicate' in text('#agent-status');assert page.locator('#experiment tbody tr').count()==1
  for i in [2,3,4]:
   select('#scenario',i);click('#advance');click('#advance');assert page.locator('#approve').is_disabled() and page.locator('#execute').is_disabled();assert 'Policy blocked' in text('#agent-status')
  select('#scenario',5);click('#advance');click('#advance');click('#approve');click('#execute');assert 'no write' in text('#agent-status');click('#recover');click('#execute');assert page.locator('#experiment tbody tr').count()==2
@@ -28,12 +34,10 @@ with sync_playwright() as p:
  page.locator('#volume').fill('200');click('#calculate');assert '42.5' in text('#experiment');page.locator('#adoption').fill('101');click('#calculate');assert 'valid numbers' in text('#value-error')
  with page.expect_download() as d:click('#download')
  assert d.value.suggested_filename=='agent-audit.json';print('PASS agent approval, reject, policy, recovery, idempotency, value inputs, export')
- load('case-retrieval.html');click('#run');assert 'BLOCKED' in text('#release');select('#question',1);assert 'Restricted evidence exposed' in text('#experiment');select('#mode','governed');assert page.locator('#download').is_disabled();click('#run');assert 'PASS' in text('#release'),text('#experiment');assert '8 / 8' in text('#experiment');assert '3 / 3' in text('#experiment');select('#depth',4);click('#run');assert 'PASS' in text('#release');select('#question',5);assert 'Insufficient authorized evidence' in text('#experiment')
+ load('case-retrieval.html');open_demo();click('#run');assert 'BLOCKED' in text('#release');select('#question',1);assert 'Restricted evidence exposed' in text('#experiment');select('#mode','governed');assert page.locator('#download').is_disabled();click('#run');assert 'PASS' in text('#release'),text('#experiment');assert '8 / 8' in text('#experiment');assert '3 / 3' in text('#experiment');select('#depth',4);click('#run');assert 'PASS' in text('#release');select('#question',5);assert 'Insufficient authorized evidence' in text('#experiment')
  with page.expect_download() as d:click('#download')
  assert d.value.suggested_filename=='retrieval-evaluation.json';print('PASS retrieval baseline failure, governed pass, depth, abstention, export')
- # preview real rendering; mobile widths
- for f in ['index','case-process','case-intelligence','case-finance','case-agent','case-retrieval']:
-  load(f+'.html');page.screenshot(path='/mnt/data/'+f+'-v11.png',full_page=False)
+ # Check mobile widths.
  page.set_viewport_size({'width':390,'height':844})
  for f in ['index','case-data','case-process','case-intelligence','case-requirements','case-finance','case-agent','case-retrieval']:
   load(f+'.html');w=page.evaluate('({scroll:document.documentElement.scrollWidth,inner:innerWidth})');print('mobile',f,w);assert w['scroll']==w['inner']
