@@ -22,10 +22,10 @@ with sync_playwright() as p:
  def text(s):return page.locator(s).inner_text()
  def select(s,v):page.locator(s).select_option(str(v))
  load('index.html')
- assert page.locator('.selected-cases h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == ['case-process.html','case-intelligence.html','case-requirements.html']
- assert page.locator('#labs a[href="lab.html"]').count()==1
+ assert page.locator('.selected-cases h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == ['case-process.html#evidence','case-intelligence.html#evidence','case-requirements.html#evidence']
+ assert page.locator('.home-feature a[href="lab.html"]').count()==1
  for f in ['data','process','intelligence','requirements','finance','agent','retrieval']:
-  load('index.html');assert page.locator(f'a[href="case-{f}.html"]').count()==1;load(f'case-{f}.html');assert page.locator('#evidence').count()==1;assert page.locator('.case-demo').get_attribute('open') is None;click('#theme');click('#theme');print('PASS link target, collapsed demo, theme:',f)
+  load('index.html');assert page.locator(f'a[href="case-{f}.html"], a[href="case-{f}.html#evidence"]').count()==1;load(f'case-{f}.html');assert page.locator('#evidence').count()==1;assert page.locator('.case-demo').get_attribute('open') is None;click('#theme');click('#theme');print('PASS link target, collapsed demo, theme:',f)
  load('case-agent.html');open_demo();assert page.locator('#execute').is_disabled();click('#advance');click('#advance');assert page.locator('#execute').is_disabled();click('#approve');click('#execute');assert 'committed once' in text('#agent-status');click('#retry');assert 'Duplicate' in text('#agent-status');click('#restart');click('#advance');click('#advance');click('#approve');click('#execute');assert 'Duplicate' in text('#agent-status');assert page.locator('#experiment tbody tr').count()==1
  for i in [2,3,4]:
   select('#scenario',i);click('#advance');click('#advance');assert page.locator('#approve').is_disabled() and page.locator('#execute').is_disabled();assert 'Policy blocked' in text('#agent-status')

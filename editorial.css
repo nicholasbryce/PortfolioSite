@@ -214,3 +214,50 @@
 @media (max-width: 660px) {
   .atlas-proof ul { grid-template-columns: 1fr; }
 }
+
+.home-role {
+  color: var(--accent);
+  font-size: clamp(18px, 2.6vw, 27px);
+  font-weight: 700;
+  margin-block: 8px 16px;
+}
+.recruiter-home .hero { align-items: center; }
+.recruiter-home .hero h1 { margin-block: 6px 0; }
+.recruiter-home .hero-lede { margin-block: 0; }
+.home-proof {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: clamp(14px, 3vw, 32px);
+}
+.home-proof h2,
+.sample-heading { font-size: 1rem; }
+.home-proof ul {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.home-proof strong,
+.home-proof span { display: block; }
+.home-proof span { color: var(--muted); }
+.home-feature {
+  align-items: center;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  justify-content: space-between;
+  padding: clamp(16px, 3vw, 28px);
+}
+.home-feature h3 { font-size: clamp(20px, 3vw, 30px); margin: 4px 0; }
+.home-feature p { margin: 0; }
+.home-feature p:last-child { color: var(--muted); }
+.sample-heading { margin-block: 24px 8px; }
+@media (max-width: 850px) {
+  .home-proof {
+    border-block-start: 1px solid var(--line);
+    border-inline-start: 0;
+    padding: 10px 0 0;
+  }
+}
