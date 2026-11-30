@@ -17,6 +17,8 @@ with sync_playwright() as p:
         h=re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>'+ (root/m[1]).read_text()+'</style>',h)
         h=re.sub(r"@import[^\n]*;", "", h)
         page.set_content(h,wait_until="domcontentloaded",timeout=12000)
+        if name == 'lab.html':
+            page.locator('#atlas-demo > summary').click()
         if name.startswith('case-'):
             page.locator('.case-demo > summary').click()
     def click(sel): page.locator(sel).first.click()

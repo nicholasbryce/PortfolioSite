@@ -1,16 +1,61 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Business Analysis Lab | Nicholas Bryce</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="atlas-world.css"></head><body class="atlas-page"><header class="labhead"><a href="index.html">← Nicholas Bryce / Portfolio</a><button id="theme">Toggle theme</button></header><main class="labwrap"><h1>Enterprise <span class="accent-text">Atlas</span></h1>
-<section class="atlas-intro" aria-labelledby="scenario-title">
-  <h2 id="scenario-title">Can Finance release this licensing batch?</h2>
-  <p>In this fictional scenario, trace a data issue, test the approval rules, and use the evidence to decide whether the batch is ready.</p>
-  <a class="button button-primary" href="#world">Go to the map ↓</a>
-  <details class="reading-details">
-    <summary>Walkthrough</summary>
-    <ol class="scenario-steps">
-      <li>Introduce a fault on the map and trace the affected record.</li>
-      <li>Use Process and Intelligence &amp; Automation to find who handles the exception and where human review happens.</li>
-      <li>Resolve the issue and rerun the tests in Requirements &amp; Testing.</li>
-      <li>Check Financial Decision Support and export the audit log to support your release decision.</li>
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Enterprise Atlas | AI &amp; Automation Business Analysis | Nicholas Bryce</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="atlas-world.css"></head><body class="atlas-page"><header class="labhead"><a href="index.html">← Nicholas Bryce / Portfolio</a><button id="theme">Toggle theme</button></header><main class="labwrap atlas-story">
+  <header class="atlas-story-intro">
+    <p class="eyebrow">Enterprise Atlas · Nicholas Bryce</p>
+    <h1>From an AI opportunity to a release decision</h1>
+    <p>I help AI product and delivery teams turn messy operations into workflows they can build, test, and hand over to the people who will run them.</p>
+    <a class="button button-primary" href="#story">Read the case ↓</a>
+  </header>
+
+  <section class="atlas-proof" aria-labelledby="proof-title">
+    <h2 id="proof-title">What I’ve delivered at work</h2>
+    <ul>
+      <li><strong>Built an AI-assisted knowledge base</strong><span>Consolidated licensing information across vendor, entitlement, procurement, and governance records.</span></li>
+      <li><strong>Identified up to $97.8K</strong><span>in potential annualized licensing cost avoidance.</span></li>
+      <li><strong>Cut SQL query execution time by 20%</strong><span>in a previous analytics role.</span></li>
+    </ul>
+    <a href="index.html#experience">See professional experience ↗</a>
+  </section>
+
+  <section id="story" aria-labelledby="story-title">
+    <p class="eyebrow">Fictional case study</p>
+    <h2 id="story-title">Can Finance release this licensing batch?</h2>
+    <p>Engineering needs reliable asset records and Finance needs defensible project charges. Manual handoffs leave exceptions unresolved. I designed this simulation to show how I would take that problem from discovery to a release decision.</p>
+    <ol class="atlas-chapters">
+      <li>
+        <h3>Define the workflow before automating it</h3>
+        <p>I map who does what, where data gets stuck, and who owns each exception. In this design, Operations handles intake, Data Stewardship resolves conflicts, and Finance owns release.</p>
+        <p><strong>What your team gets</strong> A workflow and clear ownership boundaries engineers can build against.</p>
+        <a href="case-process.html#evidence">See the workflow and ownership decisions ↗</a>
+      </li>
+      <li>
+        <h3>Give AI a clear job and a review path</h3>
+        <p>I define what the system should suggest, what evidence a reviewer needs, and when to return a record. A pilot would compare classification quality and review time with a manual baseline and require approval before publication.</p>
+        <p><strong>What your team gets</strong> A scoped AI use case and criteria for deciding whether to expand the pilot.</p>
+        <a href="case-intelligence.html#evidence">See the human review workflow and pilot scorecard ↗</a>
+      </li>
+      <li>
+        <h3>Make release criteria testable</h3>
+        <p>I turn policy into acceptance criteria. In the simulation, conflicting project ownership had to stop a charge. The first run passed four of five tests. Fixing the rule and rerunning the checks brought it to five of five.</p>
+        <p><strong>What your team gets</strong> A documented defect, a repeatable test, and evidence Finance can use to decide whether to release the batch.</p>
+        <a href="case-requirements.html#evidence">See the user stories and test evidence ↗</a>
+      </li>
     </ol>
+  </section>
+
+  <section class="atlas-contact" aria-labelledby="atlas-contact-title">
+    <h2 id="atlas-contact-title">Bring me in before the pilot</h2>
+    <p>I can help your team choose a workflow worth improving, agree on what good looks like, and define how you’ll know when it’s ready for users.</p>
+    <a class="button button-primary" href="mailto:Nicholasbryce21@gmail.com">Email Nicholas</a>
+  </section>
+
+  <details id="atlas-demo" class="reading-details">
+    <summary>Try the interactive simulation</summary>
+    <p>Introduce a project ownership conflict on the map. Trace the affected record, clear the conflict, then use Requirements &amp; Testing and Financial Decision Support to check whether the batch is ready. Export the audit log to record your decision.</p>
+<div class="toolbar"><button id="reset">Reset enterprise</button><button id="export">Export audit log</button><span id="status" aria-live="polite"></span></div><p id="feedback" class="action-feedback" role="status" aria-live="polite"></p><section id="world" class="world" aria-label="Interactive enterprise atlas"></section><div id="metrics" class="metrics"></div><nav class="tabs" id="tabs" aria-label="Lab modules"></nav><section id="atlas" class="atlas"></section><section id="workspace" aria-live="polite"></section><details class="reading-details"><summary>Shared audit history</summary><div id="audit"></div></details>
   </details>
-</section>
-<div class="toolbar"><button id="reset">Reset enterprise</button><button id="export">Export audit log</button><span id="status" aria-live="polite"></span></div><p id="feedback" class="action-feedback" role="status" aria-live="polite"></p><section id="world" class="world" aria-label="Interactive enterprise atlas"></section><div id="metrics" class="metrics"></div><nav class="tabs" id="tabs" aria-label="Lab modules"></nav><section id="atlas" class="atlas"></section><section id="workspace" aria-live="polite"></section><details class="reading-details"><summary>Shared audit history</summary><div id="audit"></div></details></main><script src="distinct.js"></script><script src="workbench.js"></script><script src="atlas-world.js"></script><script src="lab.js"></script></body></html>
+</main><script src="distinct.js"></script><script src="workbench.js"></script><script src="atlas-world.js"></script><script>
+  const atlasDemo = document.getElementById('atlas-demo');
+  if (new URLSearchParams(location.search).has('case') || location.hash === '#world') {
+    atlasDemo.open = true;
+  }
+</script><script src="lab.js"></script></body></html>

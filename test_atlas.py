@@ -6,6 +6,8 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); page=b.new_page(viewport={'width':1440,'height':1100}); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  h=(root/'lab.html').read_text();h=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text()+'</script>',h);h=re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>'+ (root/m[1]).read_text()+'</style>',h);h=re.sub(r'@import[^\n]*;','',h);page.set_content(h,wait_until='domcontentloaded')
  click=lambda s:page.locator(s).first.click(); text=lambda s:page.locator(s).inner_text()
+ assert page.locator('#atlas-demo').get_attribute('open') is None
+ click('#atlas-demo > summary')
  assert page.locator('html').get_attribute('data-theme')=='light'
  assert '0 held' in text('.world-index');page.locator('#world').screenshot(path='/mnt/data/atlas-v12.png')
  click('[data-world=architecture]');page.locator('#world-layer').fill('2');page.locator('#world-layer').dispatch_event('change');assert '2/5' in text('.world-map');page.locator('#world').screenshot(path='/mnt/data/atlas-architecture-v12.png');click('[data-world=map]')
