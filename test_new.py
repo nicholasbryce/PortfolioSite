@@ -22,7 +22,7 @@ with sync_playwright() as p:
  def text(s):return page.locator(s).inner_text()
  def select(s,v):page.locator(s).select_option(str(v))
  load('index.html')
- assert page.locator('.selected-cases h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == ['case-process.html#evidence','case-intelligence.html#evidence','case-requirements.html#evidence']
+ assert page.locator('.selected-cases h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == ['lab.html#delivery-brief','case-retrieval.html#evidence','case-requirements.html#evidence']
  assert page.locator('.home-feature a[href="lab.html"]').count()==1
  for f in ['data','process','intelligence','requirements','finance','agent','retrieval']:
   load('index.html');assert page.locator(f'a[href="case-{f}.html"], a[href="case-{f}.html#evidence"]').count()==1;load(f'case-{f}.html');assert page.locator('#evidence').count()==1;assert page.locator('.case-demo').get_attribute('open') is None;click('#theme');click('#theme');print('PASS link target, collapsed demo, theme:',f)

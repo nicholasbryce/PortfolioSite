@@ -261,3 +261,6 @@
     padding: 10px 0 0;
   }
 }
+
+#knowledge-base > p:not(.eyebrow) { max-width: 72ch; }
+#knowledge-base, #delivery-brief { scroll-margin-top: 75px; }
