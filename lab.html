@@ -3,7 +3,12 @@
     <p class="eyebrow">Enterprise Atlas · Nicholas Bryce</p>
     <h1>From an AI opportunity to a release decision</h1>
     <p>I help AI product and delivery teams turn messy operations into workflows they can build, test, and hand over to the people who will run them.</p>
-    <a class="button button-primary" href="#story">Read the case ↓</a>
+    <section class="analysis-guide" aria-labelledby="atlas-guide-title">
+      <h2 id="atlas-guide-title">What Enterprise Atlas shows</h2>
+      <p>Atlas is a fictional case study about preparing a batch of software charges for Finance approval. It shows how I find the weak point in a workflow, decide where AI can help, and define the checks a team needs before release.</p>
+      <p>Start with the release decision below. The written case includes the reasoning and supporting work samples. The interactive map is an optional way to try the same scenario.</p>
+    </section>
+    <a class="button button-primary" href="#story">Start with the release decision ↓</a>
   </header>
 
   <section class="atlas-proof" aria-labelledby="proof-title">
@@ -20,6 +25,16 @@
     <p class="eyebrow">Fictional case study</p>
     <h2 id="story-title">Can Finance release this licensing batch?</h2>
     <p>Engineering needs reliable asset records and Finance needs defensible project charges. Manual handoffs leave exceptions unresolved. I designed this simulation to show how I would take that problem from discovery to a release decision.</p>
+    <section class="analysis-guide" aria-labelledby="release-choice">
+      <h3 id="release-choice">Would you release the batch?</h3>
+      <p>In this example, one record has two possible project owners and the remaining records have passed validation. Finance has no documented process for partial release. Would you post everything, hold the entire batch, or post only the verified charges?</p>
+      <details>
+        <summary>Read my recommendation and why</summary>
+        <p><strong>Hold the batch for now.</strong> Assign the disputed record to Data Stewardship for resolution. A rule that simply picks the first project could charge the wrong team, and there’s no approved way to release a partial batch.</p>
+        <p><strong>What would change my decision.</strong> If Finance approves partial release and the team can reconcile the verified and held amounts separately, release the verified charges and log the exception with an owner.</p>
+        <p><strong>What this demonstrates.</strong> I identify which policy and evidence would change a decision, then turn them into requirements the team can test.</p>
+      </details>
+    </section>
     <ol class="atlas-chapters">
       <li>
         <h3>Define the workflow before automating it</h3>

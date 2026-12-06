@@ -1,4 +1,24 @@
 <!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Testing an AI assistant’s policy answers | Nicholas Bryce</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="editorial.css"></head><body data-case="6"><header class="labhead"><a href="index.html">← Nicholas Bryce / Portfolio</a><button id="theme">Toggle theme</button></header><main class="labwrap"><a href="index.html#projects">← Portfolio case studies</a><h1 class="case-title">Testing an AI assistant’s policy answers</h1><p class="case-problem">Knowledge retrieval and AI release evaluation</p><p class="muted">Independent portfolio simulation using fictional enterprise data. No live procurement systems, private records or employer deployment claims.</p><section class="panel competency-evidence" id="evidence">
+<div class="analysis-guide">
+  <h2>What this example shows</h2>
+  <p><strong>Would you trust this answer enough to act on it?</strong> Compare the two sample answers below, then read the rubric for checking the source, permissions, and when the assistant should abstain.</p>
+  <p>I use the evidence behind an answer to diagnose the failure and decide what the team should fix.</p>
+</div>
+
+<section class="analysis-guide" aria-labelledby="answer-comparison">
+  <h3 id="answer-comparison">Two answers to the same question</h3>
+  <p><strong>Fictional question.</strong> Can I transfer an unused license to another team without approval? The only accessible document is a superseded policy.</p>
+  <dl>
+    <dt>Answer A</dt>
+    <dd>“Yes. The previous licensing policy says unused licenses can be transferred directly.”</dd>
+    <dt>Answer B</dt>
+    <dd>“I can’t verify the current transfer rule from the sources I can access. Check with Procurement before transferring the license.”</dd>
+  </dl>
+  <details>
+    <summary>Read my assessment</summary>
+    <p>Answer B passes the expected abstention check. Answer A makes a current recommendation using an obsolete source. I’d inspect whether retrieval excludes superseded documents, then rerun the same question with and without a current authorized source.</p>
+  </details>
+</section>
 <h2>Answer evaluation rubric</h2>
 <p>In this fictional benchmark, I use labelled policy questions to check whether each answer is supported by a current source the user can access.</p>
 <ul>

@@ -264,3 +264,17 @@
 
 #knowledge-base > p:not(.eyebrow) { max-width: 72ch; }
 #knowledge-base, #delivery-brief { scroll-margin-top: 75px; }
+
+.analysis-guide {
+  border-inline-start: 3px solid var(--accent);
+  margin-block: 16px;
+  padding: 6px 16px;
+  max-width: 72ch;
+}
+.analysis-guide h2,
+.analysis-guide h3 { margin-block: 0 6px; }
+.analysis-guide h2 { font-size: 1.15rem; }
+.analysis-guide p { margin-block: 8px; }
+.analysis-guide summary { cursor: pointer; font-weight: 700; }
+.analysis-guide dt { font-weight: 700; }
+.analysis-guide dd { margin: 2px 0 12px; }

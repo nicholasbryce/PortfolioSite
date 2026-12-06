@@ -1,4 +1,10 @@
 <!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Validating licensing data with SQL | Nicholas Bryce</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="editorial.css"></head><body data-case="0"><header class="labhead"><a href="index.html">← Nicholas Bryce / Portfolio</a><button id="theme">Toggle theme</button></header><main class="labwrap"><a class="case-back" href="index.html#projects">← Portfolio case studies</a><p class="eyebrow">CASE STUDY 01 / DATA ARCHITECTURE / SQL / GOVERNANCE</p><h1 class="case-title">Validating licensing data with SQL</h1><p class="case-problem">How do you unify fragmented engineering records while preserving event grain, identity, provenance and data quality?</p><p class="muted">Fictional recreation based on professional experience. The technical demonstration is an independent portfolio experiment; no internal company records or architecture.</p><section class="panel competency-evidence" id="evidence">
+<div class="analysis-guide">
+  <h2>What this example shows</h2>
+  <p><strong>Can this record support a project charge?</strong> Compare a record with one verified owner against a record with competing matches. Look at what gets held and what evidence remains available.</p>
+  <p>I check the assumptions behind a data join and make exceptions visible before they affect reporting.</p>
+</div>
+
 <h2>Data validation evidence</h2><p>Use the quality workbench to test a join assumption. Introduce an ambiguous identity, confirm that the affected usage event is held, and inspect which evidence would let a data steward resolve it.</p>
 </section>
 <details class="reading-details"><summary>Approach and design details</summary>
