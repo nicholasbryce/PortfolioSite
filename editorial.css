@@ -538,3 +538,37 @@ html[data-theme="terminal"] .case-nav a { color: var(--accent); }
 @media (max-width: 560px) {
   .terminal-console { width: calc(100% - 36px); }
 }
+
+.site-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 35px;
+  height: 39px;
+  object-fit: contain;
+}
+.footer .site-logo {
+  width: 30px;
+  height: 34px;
+}
+.portfolio-footer { border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .terminal-page-entrance {
+    animation: terminal-page-scroll-in 300ms cubic-bezier(.24, .72, .32, 1) both;
+  }
+  ::view-transition-old(root) {
+    animation: terminal-page-scroll-up 300ms cubic-bezier(.24, .72, .32, 1) both;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: terminal-page-scroll-in 300ms cubic-bezier(.24, .72, .32, 1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes terminal-page-scroll-up {
+    to { opacity: 0; transform: translateY(-3rem); }
+  }
+  @keyframes terminal-page-scroll-in {
+    from { opacity: 0; transform: translateY(3rem); }
+  }
+}

@@ -74,4 +74,21 @@
     input.value = history[historyIndex] || '';
     input.setSelectionRange(input.value.length, input.value.length);
   });
+
+  // Use a content-only entrance when the browser skips the cross-page transition.
+  function showPageEntrance(event) {
+    if (event.viewTransition || event.persisted || !document.referrer) return;
+    if (new URL(document.referrer).origin !== window.location.origin) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const main = document.querySelector('main');
+    if (main) {
+      main.classList.add('terminal-page-entrance');
+      main.addEventListener('animationend', () => {
+        main.classList.remove('terminal-page-entrance');
+      }, {once: true});
+    }
+  }
+
+  const pageEvent = 'onpagereveal' in window ? 'pagereveal' : 'pageshow';
+  window.addEventListener(pageEvent, showPageEntrance, {once: true});
 })();

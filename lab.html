@@ -1,11 +1,11 @@
 <!doctype html><html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Enterprise Atlas | AI &amp; Automation Business Analysis | Nicholas Bryce</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="atlas-world.css"></head><body class="atlas-page"><header class="topbar portfolio-nav">
-  <a class="wordmark" href="index.html" aria-label="Nicholas Bryce home"><span class="mark">NB</span><span>NICHOLAS BRYCE</span></a>
+  <a class="wordmark" href="index.html" aria-label="Nicholas Bryce home"><img class="site-logo" src="images/nb-logo.svg" width="35" height="39" alt="" decoding="async"><span>NICHOLAS BRYCE</span></a>
   <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="case-studies.html">Case Studies</a>
       <a href="contact.html">Contact</a>
   </nav>
-</header><main class="labwrap atlas-story">
+</header><main id="top" class="labwrap atlas-story">
   <header class="atlas-story-intro">
     <p class="eyebrow">Enterprise Atlas · Nicholas Bryce</p>
     <h1>From an AI opportunity to a release decision</h1>
@@ -94,7 +94,12 @@
     <p>Introduce a project ownership conflict on the map. Trace the affected record, clear the conflict, then use Requirements &amp; Testing and Financial Decision Support to check whether the batch is ready. Export the audit log to record your decision.</p>
 <div class="toolbar"><button id="reset">Reset enterprise</button><button id="export">Export audit log</button><span id="status" aria-live="polite"></span></div><p id="feedback" class="action-feedback" role="status" aria-live="polite"></p><section id="world" class="world" aria-label="Interactive enterprise atlas"></section><div id="metrics" class="metrics"></div><nav class="tabs" id="tabs" aria-label="Lab modules"></nav><section id="atlas" class="atlas"></section><section id="workspace" aria-live="polite"></section><details class="reading-details"><summary>Shared audit history</summary><div id="audit"></div></details>
   </details>
-</main><script src="distinct.js"></script><script src="workbench.js"></script><script src="atlas-world.js"></script><script>
+</main>
+<footer class="footer section-wrap portfolio-footer">
+  <a class="wordmark" href="index.html" aria-label="Nicholas Bryce home"><img class="site-logo" src="images/nb-logo.svg" width="35" height="39" alt="" decoding="async"><span>NICHOLAS BRYCE</span></a>
+  <a href="#top">BACK TO TOP ↑</a>
+</footer>
+<script src="distinct.js"></script><script src="workbench.js"></script><script src="atlas-world.js"></script><script>
   const atlasDemo = document.getElementById('atlas-demo');
   if (new URLSearchParams(location.search).has('case') || location.hash === '#world') {
     atlasDemo.open = true;
