@@ -28,16 +28,16 @@
 </details>
 <details class="reading-details">
   <summary>2. Read the Python validation</summary>
-  <p>The script extracts required fields, flags invalid values, and rejects both copies of a duplicate ID so the batch cannot post a charge twice. A missing project owner goes to the SQL review step.</p>
+  <p id="python-validation">The script extracts required fields, flags invalid values, and rejects both copies of a duplicate ID so the batch cannot post a charge twice. A missing project owner goes to the SQL review step.</p>
   <p><a class="text-link" href="samples/reconcile.py" download>Download the Python script</a></p>
 </details>
 <details class="reading-details">
   <summary>3. Read the SQL decision</summary>
-  <p>The SQLite query returns each record’s status, reason, and eligible charge. The sample run accepted 1 record, held LIC-102, and rejected 3 records. Only $125.00 was eligible to post.</p>
+  <p id="sql-decision">The SQLite query returns each record’s status, reason, and eligible charge. The sample run accepted 1 record, held LIC-102, and rejected 3 records. Only $125.00 was eligible to post.</p>
   <p><a class="text-link" href="samples/reconcile.sql" download>Download the SQL query</a> · <a class="text-link" href="samples/reconciliation-result.json">View the results</a></p>
 </details>
 <p><strong>Run it locally.</strong> Save <code>reconcile.py</code>, <code>reconcile.sql</code>, and <a href="samples/licenses.json" download>licenses.json</a> in the same folder, then run <code>python reconcile.py</code>. It starts and stops its own local mock API. No packages or credentials are required.</p>
 </section>
 <details class="reading-details case-demo"><summary>Open interactive demo</summary>
 <div class="case-task"><span>INTERACTIVE WALKTHROUGH</span><p>Construct the blueprint, submit your own usage event, step through six transformations, inspect SQL patterns and filter the 120-event batch. Inject a duplicate or ambiguous identity to test the controls.</p></div><div class="toolbar"><button id="reset">Reset enterprise</button><button id="export">Export audit log</button><span id="status" aria-live="polite"></span></div><p id="feedback" class="action-feedback" role="status" aria-live="polite"></p><div id="metrics" class="metrics"></div><nav class="tabs" id="tabs" hidden aria-label="Lab modules"></nav><section id="atlas" class="atlas"></section><section id="workspace" aria-live="polite"></section><section class="panel"><h2>What the solution demonstrates</h2><p>A reliable fact dataset retains evidence for review and avoids unsupported allocations.</p><h3>Expected benefits and measures of success</h3><p>Measure unique-match coverage (validated unique identities ÷ eligible events), duplicate rate, exception rate, reconciliation difference and time spent resolving exceptions. Expected benefit: fewer unsupported matches, less manual reconciliation, consistent reporting and clearer ownership of unresolved records. In my prior analytics role, database and query optimization reduced execution time by 20%; that is a separate résumé result, not a benchmark of this simulation.</p><p class="muted">Illustrative results are generated from synthetic data, not measured project outcomes.</p></section><section class="panel"><h2>Session audit history</h2><div id="audit"></div></section></details>
-<nav class="case-nav"><a href="case-studies.html">Portfolio case studies</a><a href="case-process.html">Next case study →</a></nav></main><script src="distinct.js"></script><script src="workbench.js"></script><script src="lab.js"></script></body></html>
+<nav class="case-nav"><a href="case-studies.html">Portfolio case studies</a><a href="case-process.html">Next case study →</a></nav></main><script src="distinct.js"></script><script src="workbench.js"></script><script src="lab.js"></script><script src="walkthrough-links.js"></script></body></html>

@@ -29,8 +29,18 @@ with sync_playwright() as p:
  load('case-studies.html')
  assert page.locator('.featured-project').count()==3
  assert page.locator('.project-analysis').count()==3
- page.locator('.project-analysis summary').first.click()
+ assert page.locator('.featured-project[open]').count()==0
+ summaries = page.locator('.featured-project-header')
+ summaries.first.press('Enter')
+ assert page.locator('#knowledge-base[open]').count()==1
+ page.locator('#knowledge-base .project-analysis summary').click()
  assert page.locator('.project-analysis[open]').count()==1
+ summaries.nth(1).click()
+ assert page.locator('#reconciliation[open]').count()==1
+ assert page.locator('.featured-project[open]').count()==1
+ assert page.locator('#reconciliation .walkthrough-steps li').count()==4
+ summaries.nth(1).press('Space')
+ assert page.locator('.featured-project[open]').count()==0
  links = page.locator('.featured-link').evaluate_all("(links) => links.map(link => link.getAttribute('href'))")
  assert links == ['case-intelligence.html#evidence','case-data.html#api-reconciliation','case-agent.html#api-contract']
  for link in set(links):

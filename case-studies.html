@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="case.css">
 <link rel="stylesheet" href="editorial.css"></head>
-<body class="recruiter-home">
+<body class="recruiter-home project-catalogue">
   <div class="site-shell">
 <header class="topbar portfolio-nav">
   <a class="wordmark" href="index.html" aria-label="Nicholas Bryce home"><span class="mark">NB</span><span>NICHOLAS BRYCE</span></a>
@@ -26,20 +26,30 @@
       <section class="content-section section-wrap featured-projects" aria-labelledby="cases-title">
         <div class="page-intro">
           <h1 id="cases-title">Selected Projects</h1>
-          <p>Three projects that show how I design AI workflows, validate data, and define what automation can do safely.</p>
+          <p>Three projects on AI workflows, data validation, and approval controls. Select a project to see what you can explore.</p>
         </div>
 
-        <article class="featured-project" id="knowledge-base" aria-labelledby="knowledge-title">
-          <div class="featured-project-header">
-            <div>
-              <p class="eyebrow">Applied AI · Knowledge management · Evaluation</p>
-              <h2 id="knowledge-title">AI-assisted engineering knowledge base</h2>
-              <p>I built a knowledge base to bring fragmented licensing records together. The related work sample shows how I’d test AI suggestions before publishing them.</p>
-            </div>
-            <a class="button button-primary featured-link" href="case-intelligence.html#evidence">Open knowledge base project <span aria-hidden="true">↗</span></a>
-          </div>
-          <details class="project-analysis">
-            <summary>Read the analysis and what’s inside</summary>
+        <details class="featured-project" id="knowledge-base" name="project-walkthrough">
+          <summary class="featured-project-header" aria-labelledby="knowledge-title">
+            <img src="preview-intelligence.svg" width="640" height="400" alt="" decoding="async">
+            <span class="project-heading">
+              <span class="eyebrow">Applied AI · Knowledge management · Evaluation</span>
+              <span class="project-title" id="knowledge-title">AI-assisted engineering knowledge base</span>
+              <span class="project-description">I brought fragmented licensing records together and designed a sample workflow for reviewing AI suggestions.</span>
+            </span>
+            <span class="project-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-walkthrough">
+            <h2>Walk through the project</h2>
+            <ol class="walkthrough-steps">
+              <li><a href="case-intelligence.html#work-context">Start with the professional project <span aria-hidden="true">↗</span></a><p>See what I built at AtkinsRéalis and why the team needed a single place to look up licensing information.</p></li>
+              <li><a href="case-intelligence.html#pilot-scorecard">Inspect the pilot scorecard <span aria-hidden="true">↗</span></a><p>See how I’d compare classification quality and review time against manual review.</p></li>
+              <li><a href="case-intelligence.html#classification-demo">Try the classification demo <span aria-hidden="true">↗</span></a><p>Select an asset, introduce conflicting evidence, then approve or return the suggested classification.</p></li>
+              <li><a href="case-retrieval.html#answer-comparison">Compare policy answers <span aria-hidden="true">↗</span></a><p>See why a fluent answer using an obsolete policy fails and what I’d check next.</p></li>
+            </ol>
+            <a class="button button-primary featured-link" href="case-intelligence.html#evidence">Open full project <span aria-hidden="true">↗</span></a>
+            <details class="project-analysis">
+              <summary>Read the analysis behind the example</summary>
             <dl>
               <dt>Problem</dt>
               <dd>Engineering software decisions depended on vendor, entitlement, project, and procurement records stored in different places.</dd>
@@ -50,18 +60,28 @@
               <dt>Evidence to inspect</dt>
               <dd>The professional project summary, a proposed pilot scorecard, and a separate Python benchmark for checking citations and abstention.</dd>
             </dl>
-          </details>
-        </article>
-
-        <article class="featured-project" aria-labelledby="reconciliation-title">
-          <div class="featured-project-header">
-            <div>
-              <p class="eyebrow">API integration · Python · SQL</p>
-              <h2 id="reconciliation-title">From licensing API to a reconciled charge</h2>
-              <p>Follow five fictional records through a local API, Python validation, and a SQL decision about what Finance could post.</p>
-            </div>
-            <a class="button button-primary featured-link" href="case-data.html#api-reconciliation">Open reconciliation project <span aria-hidden="true">↗</span></a>
+            </details>
           </div>
+        </details>
+
+        <details class="featured-project" id="reconciliation" name="project-walkthrough">
+          <summary class="featured-project-header" aria-labelledby="reconciliation-title">
+            <img src="preview-data.svg" width="640" height="400" alt="" decoding="async">
+            <span class="project-heading">
+              <span class="eyebrow">API integration · Python · SQL</span>
+              <span class="project-title" id="reconciliation-title">From licensing API to a reconciled charge</span>
+              <span class="project-description">Trace five fictional records from a mock API to a decision about what Finance could post.</span>
+            </span>
+            <span class="project-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-walkthrough">
+            <h2>Walk through the project</h2>
+            <ol class="walkthrough-steps">
+              <li><a href="samples/licenses.json">Inspect the API response <span aria-hidden="true">↗</span></a><p>Find LIC-102 and check which field is missing.</p></li>
+              <li><a href="case-data.html#python-validation">Follow the Python validation <span aria-hidden="true">↗</span></a><p>See how the script flags invalid values and identifies records with duplicate IDs.</p></li>
+              <li><a href="case-data.html#sql-decision">Read the SQL decision <span aria-hidden="true">↗</span></a><p>See why the missing owner holds LIC-102 and which charge is eligible to post.</p></li>
+              <li><a href="samples/reconciliation-result.json">Check the reconciliation output <span aria-hidden="true">↗</span></a><p>Review all five dispositions and compare accepted, held, and rejected records.</p></li>
+            </ol>
           <figure class="skill-visual featured-result">
             <figcaption>Reconciliation result for five sample records</figcaption>
             <div class="reconciliation-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -71,8 +91,9 @@
               <li><strong>3 rejected</strong> · duplicate IDs or invalid charge</li>
             </ul>
           </figure>
-          <details class="project-analysis">
-            <summary>Read the analysis and what’s inside</summary>
+            <a class="button button-primary featured-link" href="case-data.html#api-reconciliation">Open full project <span aria-hidden="true">↗</span></a>
+            <details class="project-analysis">
+              <summary>Read the analysis behind the example</summary>
             <dl>
               <dt>Problem</dt>
               <dd>A source system can confirm a license and amount while leaving Finance without enough evidence to charge a project.</dd>
@@ -83,20 +104,30 @@
               <dt>Evidence to inspect</dt>
               <dd>The API response, the Python script, the SQL query, and a record-by-record result you can reproduce locally.</dd>
             </dl>
-          </details>
-        </article>
-
-        <article class="featured-project" aria-labelledby="procurement-title">
-          <div class="featured-project-header">
-            <div>
-              <p class="eyebrow">Workflow requirements · API contracts · Human approvals</p>
-              <h2 id="procurement-title">Procurement automation with approval controls</h2>
-              <p>See what a simulated agent can propose, how it responds to API failures, and when the decision belongs with Procurement.</p>
-            </div>
-            <a class="button button-primary featured-link" href="case-agent.html#api-contract">Open procurement project <span aria-hidden="true">↗</span></a>
+            </details>
           </div>
-          <details class="project-analysis">
-            <summary>Read the analysis and what’s inside</summary>
+        </details>
+
+        <details class="featured-project" id="procurement" name="project-walkthrough">
+          <summary class="featured-project-header" aria-labelledby="procurement-title">
+            <img src="preview-agent.svg" width="640" height="400" alt="" decoding="async">
+            <span class="project-heading">
+              <span class="eyebrow">Workflow requirements · API contracts · Human approvals</span>
+              <span class="project-title" id="procurement-title">Procurement automation with approval controls</span>
+              <span class="project-description">Follow a simulated request from an availability check through exceptions and human approval.</span>
+            </span>
+            <span class="project-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-walkthrough">
+            <h2>Walk through the project</h2>
+            <ol class="walkthrough-steps">
+              <li><a href="case-agent.html#api-contract">Read the API contract <span aria-hidden="true">↗</span></a><p>Compare how the workflow handles an available license, a missing record, and a temporary outage.</p></li>
+              <li><a href="case-agent.html#approval-demo">Try an approval scenario <span aria-hidden="true">↗</span></a><p>Choose a scenario and advance the workflow. Inspect the gate before attempting execution.</p></li>
+              <li><a href="case-agent.html#agent-audit">Inspect the audit trail <span aria-hidden="true">↗</span></a><p>After running a scenario, inspect what happened and whether the request was approved, blocked, or executed.</p></li>
+            </ol>
+            <a class="button button-primary featured-link" href="case-agent.html#api-contract">Open full project <span aria-hidden="true">↗</span></a>
+            <details class="project-analysis">
+              <summary>Read the analysis behind the example</summary>
             <dl>
               <dt>Problem</dt>
               <dd>A licensing request can look routine even when the vendor record is missing, a budget limit applies, or an upstream service is down.</dd>
@@ -107,12 +138,13 @@
               <dt>Evidence to inspect</dt>
               <dd>The sample endpoint, response contract, approval gate, and interactive audit trail.</dd>
             </dl>
-          </details>
-        </article>
+            </details>
+          </div>
+        </details>
       </section>
     </main>
     <footer class="footer section-wrap"><a class="wordmark" href="#top"><span class="mark">NB</span><span>NICHOLAS BRYCE</span></a><span>© <span id="year"></span></span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
   <script src="home.js"></script>
-</body>
+<script src="walkthrough-links.js"></script></body>
 </html>
