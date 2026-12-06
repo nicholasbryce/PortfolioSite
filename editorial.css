@@ -416,3 +416,66 @@
   .featured-project-header img { grid-column: 1 / -1; }
   .project-description { font-size: .92rem; }
 }
+
+@font-face {
+  font-family: "VT323";
+  src: url("fonts/vt323-latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+:root {
+  --terminal-display: "VT323", "Courier New", monospace;
+  --terminal-label: "DM Mono", "Courier New", monospace;
+}
+.portfolio-nav .wordmark,
+.portfolio-nav nav,
+.featured-project .eyebrow,
+.project-walkthrough h2 {
+  font-family: var(--terminal-label);
+}
+.recruiter-home .hero,
+.project-catalogue .page-intro {
+  --terminal-text: #e8f3d9;
+  --terminal-muted: #c7d9be;
+  --terminal-accent: #bce79d;
+  --terminal-border: #567654;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, #d4ffbd08 3px 4px),
+    radial-gradient(ellipse at 18% 0%, #254b33, #12271e 72%);
+  border: 1px solid #294838;
+  color: var(--terminal-text);
+  padding-inline: clamp(18px, 5vw, 54px);
+}
+.recruiter-home .hero { margin-top: clamp(18px, 4vw, 40px); }
+.project-catalogue .page-intro {
+  padding-block: clamp(18px, 4vw, 34px);
+}
+.recruiter-home .hero h1,
+.project-catalogue .page-intro h1,
+.project-title,
+.case-title {
+  font-family: var(--terminal-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.recruiter-home .hero h1,
+.project-catalogue .page-intro h1 {
+  font-size: clamp(42px, 7.4vw, 78px);
+  line-height: .95;
+}
+.recruiter-home .hero .home-role,
+.recruiter-home .hero .eyebrow { color: var(--terminal-accent); }
+.recruiter-home .hero .hero-lede,
+.recruiter-home .hero .home-proof span,
+.project-catalogue .page-intro p { color: var(--terminal-muted); }
+.recruiter-home .hero .home-proof { border-color: var(--terminal-border); }
+.recruiter-home .hero .button-primary {
+  background: var(--terminal-accent);
+  border-color: var(--terminal-accent);
+  color: #14271a;
+}
+.recruiter-home .hero .button-quiet { color: var(--terminal-text); }
+.recruiter-home .hero a:focus-visible { outline-color: var(--terminal-accent); }
+.project-title { font-size: clamp(28px, 4vw, 44px); }
+.project-toggle { border-radius: 3px; font-family: var(--terminal-label); }
+.project-catalogue .walkthrough-steps a { color: var(--accent); }
