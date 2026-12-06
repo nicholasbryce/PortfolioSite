@@ -29,7 +29,10 @@ with sync_playwright() as p:
  load('case-studies.html')
  assert page.locator('.skill-section').count()==3
  assert [section.locator('.skill-projects li').count() for section in page.locator('.skill-section').all()]==[3,3,3]
- links = page.locator('.skill-projects a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))")
+ assert page.locator('.project-analysis').count()==9
+ page.locator('.project-analysis summary').first.click()
+ assert page.locator('.project-analysis[open]').count()==1
+ links = page.locator('.skill-projects h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))")
  assert {link.split('#')[0] for link in links} == {
   'case-data.html','case-process.html','case-intelligence.html','case-requirements.html','case-finance.html','case-agent.html','case-retrieval.html'
  }

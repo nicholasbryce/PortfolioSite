@@ -383,3 +383,19 @@
 @media (max-width: 680px) {
   .skill-section { grid-template-columns: 1fr; }
 }
+
+.skill-projects h3 { margin: 0; font-size: 1rem; }
+.skill-projects .project-skills {
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.project-analysis { margin-block: 8px 4px; }
+.project-analysis summary { cursor: pointer; color: var(--text); font-size: .92rem; }
+.project-analysis dl {
+  border-inline-start: 2px solid var(--line);
+  margin: 8px 0 0;
+  padding-inline-start: 12px;
+}
+.project-analysis dt { font-weight: 700; }
+.project-analysis dd { color: var(--muted); margin: 2px 0 10px; }
