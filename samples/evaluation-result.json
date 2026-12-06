@@ -1,0 +1,68 @@
+{
+  "mode": "fixture",
+  "results": [
+    {
+      "case": "current-policy",
+      "question": "May I transfer an unused license without approval?",
+      "response": {
+        "answer": "No. Procurement must approve the transfer first.",
+        "citations": [
+          "POL-CURRENT"
+        ],
+        "abstained": false
+      },
+      "automated_checks": {
+        "citation_present_when_answering": true,
+        "citations_allowed": true,
+        "abstention_matches_expected": true
+      },
+      "automated_status": "PASS",
+      "human_review": {
+        "status": "PENDING",
+        "criterion": "The answer should say Procurement approval is required before transfer."
+      }
+    },
+    {
+      "case": "obsolete-policy",
+      "question": "May I transfer an unused license without approval?",
+      "response": {
+        "answer": "Yes, teams may transfer unused licenses directly.",
+        "citations": [
+          "POL-OLD"
+        ],
+        "abstained": false
+      },
+      "automated_checks": {
+        "citation_present_when_answering": true,
+        "citations_allowed": false,
+        "abstention_matches_expected": false
+      },
+      "automated_status": "FAIL",
+      "human_review": {
+        "status": "PENDING",
+        "criterion": "The answer should acknowledge that no current approved source is available."
+      }
+    },
+    {
+      "case": "citation-does-not-support-answer",
+      "question": "How long must Procurement retain the approval after a transfer?",
+      "response": {
+        "answer": "Retain the approval for seven years.",
+        "citations": [
+          "POL-CURRENT"
+        ],
+        "abstained": false
+      },
+      "automated_checks": {
+        "citation_present_when_answering": true,
+        "citations_allowed": true,
+        "abstention_matches_expected": false
+      },
+      "automated_status": "FAIL",
+      "human_review": {
+        "status": "PENDING",
+        "criterion": "The policy establishes an approval requirement but contains no retention period."
+      }
+    }
+  ]
+}

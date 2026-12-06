@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "record_number": 1,
+      "license_id": "LIC-101",
+      "project_id": "P-410",
+      "status": "ACCEPTED",
+      "reason": null,
+      "charge_cents": 12500,
+      "postable_cents": 12500
+    },
+    {
+      "record_number": 2,
+      "license_id": "LIC-102",
+      "project_id": null,
+      "status": "HELD",
+      "reason": "Project owner missing",
+      "charge_cents": 8400,
+      "postable_cents": 0
+    },
+    {
+      "record_number": 3,
+      "license_id": "LIC-103",
+      "project_id": "P-520",
+      "status": "REJECTED",
+      "reason": "Duplicate license ID",
+      "charge_cents": 5000,
+      "postable_cents": 0
+    },
+    {
+      "record_number": 4,
+      "license_id": "LIC-103",
+      "project_id": "P-530",
+      "status": "REJECTED",
+      "reason": "Duplicate license ID",
+      "charge_cents": 5000,
+      "postable_cents": 0
+    },
+    {
+      "record_number": 5,
+      "license_id": "LIC-104",
+      "project_id": "P-410",
+      "status": "REJECTED",
+      "reason": "Invalid charge",
+      "charge_cents": -100,
+      "postable_cents": 0
+    }
+  ],
+  "counts": {
+    "ACCEPTED": 1,
+    "HELD": 1,
+    "REJECTED": 3
+  },
+  "postable_cents": 12500
+}

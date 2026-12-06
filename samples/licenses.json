@@ -1,0 +1,9 @@
+{
+  "licenses": [
+    {"license_id": "LIC-101", "project_id": "P-410", "charge_cents": 12500},
+    {"license_id": "LIC-102", "project_id": null, "charge_cents": 8400},
+    {"license_id": "LIC-103", "project_id": "P-520", "charge_cents": 5000},
+    {"license_id": "LIC-103", "project_id": "P-530", "charge_cents": 5000},
+    {"license_id": "LIC-104", "project_id": "P-410", "charge_cents": -100}
+  ]
+}

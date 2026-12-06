@@ -1,0 +1,24 @@
+{
+  "mock": true,
+  "method": "GET",
+  "path": "/licenses/{license_id}/availability",
+  "side_effects": "None. This lookup never reserves or transfers a license.",
+  "responses": [
+    {
+      "status": 200,
+      "body": {"license_id": "LIC-101", "available": true},
+      "workflow_action": "Draft a transfer request and route it to Procurement for approval."
+    },
+    {
+      "status": 404,
+      "body": {"code": "LICENSE_NOT_FOUND"},
+      "workflow_action": "Hold the request and ask a reviewer to verify the license ID and source record."
+    },
+    {
+      "status": 503,
+      "headers": {"Retry-After": "30"},
+      "body": {"code": "LICENSE_SERVICE_UNAVAILABLE"},
+      "workflow_action": "Retry the read once after the indicated delay. If it still fails, record the outage and route the request for manual review."
+    }
+  ]
+}

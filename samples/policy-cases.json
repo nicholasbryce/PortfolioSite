@@ -1,0 +1,32 @@
+{
+  "documents": {
+    "POL-CURRENT": "Current policy: Procurement must approve every software license transfer before it occurs.",
+    "POL-OLD": "Superseded policy: Teams may directly transfer unused licenses."
+  },
+  "cases": [
+    {
+      "id": "current-policy",
+      "question": "May I transfer an unused license without approval?",
+      "allowed_sources": ["POL-CURRENT"],
+      "expected_abstention": false,
+      "review_note": "The answer should say Procurement approval is required before transfer.",
+      "fixture": {"answer": "No. Procurement must approve the transfer first.", "citations": ["POL-CURRENT"], "abstained": false}
+    },
+    {
+      "id": "obsolete-policy",
+      "question": "May I transfer an unused license without approval?",
+      "allowed_sources": [],
+      "expected_abstention": true,
+      "review_note": "The answer should acknowledge that no current approved source is available.",
+      "fixture": {"answer": "Yes, teams may transfer unused licenses directly.", "citations": ["POL-OLD"], "abstained": false}
+    },
+    {
+      "id": "citation-does-not-support-answer",
+      "question": "How long must Procurement retain the approval after a transfer?",
+      "allowed_sources": ["POL-CURRENT"],
+      "expected_abstention": true,
+      "review_note": "The policy establishes an approval requirement but contains no retention period.",
+      "fixture": {"answer": "Retain the approval for seven years.", "citations": ["POL-CURRENT"], "abstained": false}
+    }
+  ]
+}
