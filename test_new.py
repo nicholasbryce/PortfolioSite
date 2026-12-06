@@ -21,15 +21,22 @@ with sync_playwright() as p:
   assert page.locator('.case-demo').get_attribute('open') is not None
  def text(s):return page.locator(s).inner_text()
  def select(s,v):page.locator(s).select_option(str(v))
- tabs = ['index.html', 'case-studies.html', 'lab.html', 'contact.html']
+ tabs = ['index.html', 'case-studies.html', 'contact.html']
  for target in tabs:
   load(target)
   assert page.locator('.portfolio-nav nav a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == tabs
   assert page.locator('.portfolio-nav [aria-current="page"]').get_attribute('href') == target
  load('case-studies.html')
- assert page.locator('.selected-cases h2 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == [
+ assert page.locator('.skill-section').count()==3
+ assert [section.locator('.skill-projects li').count() for section in page.locator('.skill-section').all()]==[3,3,3]
+ links = page.locator('.skill-projects a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))")
+ assert {link.split('#')[0] for link in links} == {
   'case-data.html','case-process.html','case-intelligence.html','case-requirements.html','case-finance.html','case-agent.html','case-retrieval.html'
- ]
+ }
+ for link in set(links):
+  destination, anchor = link.split('#')
+  load(destination)
+  assert page.locator('#'+anchor).count()==1
  for f in ['data','process','intelligence','requirements','finance','agent','retrieval']:
   load(f'case-{f}.html')
   assert page.locator('#evidence').count()==1

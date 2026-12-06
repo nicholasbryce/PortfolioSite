@@ -18,68 +18,82 @@
   <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="case-studies.html" aria-current="page">Case Studies</a>
-      <a href="lab.html">Enterprise Atlas</a>
       <a href="contact.html">Contact</a>
   </nav>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme"><span class="theme-icon">◐</span><span class="theme-label">Dark mode</span></button>
 </header>
     <main id="top">
-      <section class="content-section section-wrap case-gallery" aria-labelledby="cases-title">
+      <section class="content-section section-wrap skills-index" aria-labelledby="cases-title">
         <div class="page-intro">
-          <h1 id="cases-title">Case Studies</h1>
-          <p>Seven examples of how I analyze workflows, evaluate AI outputs, and turn business rules into tests. Each opens with what it demonstrates and includes an optional demo.</p>
+          <h1 id="cases-title">Three skills, seven case studies</h1>
+          <p>Choose a skill to see the projects and decisions behind it. The simulations use fictional data.</p>
         </div>
-        <div class="selected-cases">
-          <article class="portfolio-case">
-            <p class="work-skill">SQL and data quality</p>
-            <div>
-              <h2><a href="case-data.html">Validating licensing data with SQL <span aria-hidden="true">↗</span></a></h2>
-              <p>Follow a mock API response through Python validation and SQL reconciliation.</p>
-            </div>
-          </article>
-          <article class="portfolio-case">
-            <p class="work-skill">Workflow design</p>
-            <div>
-              <h2><a href="case-process.html">Redesigning Software Licensing Approvals <span aria-hidden="true">↗</span></a></h2>
-              <p>Compare manual and proposed workflows, including who handles exceptions and approves release.</p>
-            </div>
-          </article>
-          <article class="portfolio-case">
-            <p class="work-skill">Applied AI</p>
-            <div>
-              <h2><a href="case-intelligence.html">Building an AI Knowledge Base for Enterprise Software <span aria-hidden="true">↗</span></a></h2>
-              <p>See how human review and a pilot scorecard can guide an AI-assisted workflow.</p>
-            </div>
-          </article>
-          <article class="portfolio-case">
-            <p class="work-skill">Acceptance testing</p>
-            <div>
-              <h2><a href="case-requirements.html">From Business Rules to Release Criteria <span aria-hidden="true">↗</span></a></h2>
-              <p>Follow an ownership rule through a failed test, a fix, and a simulated release decision.</p>
-            </div>
-          </article>
-          <article class="portfolio-case">
-            <p class="work-skill">Cost and sourcing analysis</p>
-            <div>
-              <h2><a href="case-finance.html">Comparing software licensing costs <span aria-hidden="true">↗</span></a></h2>
-              <p>Compare reuse, renewal, and purchase under supplier restrictions.</p>
-            </div>
-          </article>
-          <article class="portfolio-case">
-            <p class="work-skill">Automation controls</p>
-            <div>
-              <h2><a href="case-agent.html">Adding approval checks to procurement automation <span aria-hidden="true">↗</span></a></h2>
-              <p>Review an API contract for license availability, missing records, and outages.</p>
-            </div>
-          </article>
-          <article class="portfolio-case">
-            <p class="work-skill">AI evaluation</p>
-            <div>
-              <h2><a href="case-retrieval.html">Testing an AI assistant’s policy answers <span aria-hidden="true">↗</span></a></h2>
-              <p>Compare policy answers and run a Python evaluator against sample or live model responses.</p>
-            </div>
-          </article>
-        </div>
+        <nav class="skill-jumps" aria-label="Skills">
+          <a href="#workflow">Workflow &amp; requirements</a>
+          <a href="#data-decisions">Data analysis</a>
+          <a href="#ai-evaluation">AI &amp; automation evaluation</a>
+        </nav>
+
+        <section class="skill-section" id="workflow" aria-labelledby="workflow-title">
+          <div class="skill-overview">
+            <h2 id="workflow-title">Design workflows and requirements</h2>
+            <p>I map who does what, define what the system should do, and turn that expectation into a test.</p>
+            <figure class="skill-visual">
+              <figcaption>How a handoff becomes a release criterion</figcaption>
+              <ol class="workflow-visual">
+                <li>Map the handoff</li>
+                <li>Name the owner</li>
+                <li>Test the rule</li>
+              </ol>
+            </figure>
+          </div>
+          <ul class="skill-projects">
+            <li><a href="case-process.html#evidence">Redesigning software licensing approvals</a><p>Compare current and future workflows and see who owns each exception.</p></li>
+            <li><a href="case-requirements.html#evidence">From business rules to release criteria</a><p>Follow a project ownership rule from its acceptance criteria through a failed test and fix.</p></li>
+            <li><a href="case-agent.html#api-contract">Adding approval checks to procurement automation</a><p>Turn API outcomes into requirements for routing, retrying, and escalating a request.</p></li>
+          </ul>
+        </section>
+
+        <section class="skill-section" id="data-decisions" aria-labelledby="data-title">
+          <div class="skill-overview">
+            <h2 id="data-title">Turn data into defensible decisions</h2>
+            <p>I use Python and SQL to validate records, make exceptions visible, and explain what the evidence supports.</p>
+            <figure class="skill-visual">
+              <figcaption>Five records from the mock licensing API</figcaption>
+              <div class="reconciliation-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <ul class="reconciliation-legend">
+                <li><strong>1 accepted</strong> · eligible to post</li>
+                <li><strong>1 held</strong> · owner missing</li>
+                <li><strong>3 rejected</strong> · duplicates or invalid charge</li>
+              </ul>
+            </figure>
+          </div>
+          <ul class="skill-projects">
+            <li><a href="case-data.html#api-reconciliation">Validating licensing data with SQL</a><p>Trace a mock API response through Python validation and SQL reconciliation.</p></li>
+            <li><a href="case-finance.html#evidence">Comparing software licensing costs</a><p>Compare reuse, renewal, and purchase against supplier restrictions.</p></li>
+            <li><a href="case-requirements.html#evidence">From business rules to release criteria</a><p>See how conflicting project ownership changes whether a charge is eligible to post.</p></li>
+          </ul>
+        </section>
+
+        <section class="skill-section" id="ai-evaluation" aria-labelledby="ai-title">
+          <div class="skill-overview">
+            <h2 id="ai-title">Evaluate AI and automation</h2>
+            <p>I define what an AI workflow can do, what a reviewer must verify, and when the system should stop.</p>
+            <figure class="skill-visual">
+              <figcaption>When an AI workflow can proceed</figcaption>
+              <dl class="review-visual">
+                <div><dt>Supported by an authorized source</dt><dd>Answer with a citation</dd></div>
+                <div><dt>Evidence is incomplete</dt><dd>Abstain</dd></div>
+                <div><dt>The next step makes a commitment</dt><dd>Request approval</dd></div>
+              </dl>
+            </figure>
+          </div>
+          <ul class="skill-projects">
+            <li><a href="case-intelligence.html#evidence">Building an AI knowledge base for enterprise software</a><p>Review a proposed human-review workflow and compare its pilot criteria with a manual baseline.</p></li>
+            <li><a href="case-retrieval.html#python-evaluation">Testing an AI assistant’s policy answers</a><p>Run Python checks on citations and abstention, then review whether the source supports the answer.</p></li>
+            <li><a href="case-agent.html#evidence">Adding approval checks to procurement automation</a><p>See which actions an agent can propose and which still require a person’s approval.</p></li>
+          </ul>
+        </section>
       </section>
       <section class="content-section section-wrap" id="knowledge-base" aria-labelledby="knowledge-title">
         <div class="section-heading"><h2 id="knowledge-title">Building an AI-assisted licensing knowledge base</h2></div>
