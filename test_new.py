@@ -53,8 +53,8 @@ with sync_playwright() as p:
   assert page.locator('main a[href="case-studies.html"]').count()>=1
   assert page.locator('.case-demo').get_attribute('open') is None
   assert page.locator('#theme, #themeToggle').count()==0
-  assert page.locator('html').get_attribute('data-theme')=='light'
-  print('PASS case page, index link, collapsed demo, light appearance:',f)
+  assert page.locator('html').get_attribute('data-theme')=='terminal'
+  print('PASS case page, index link, collapsed demo, terminal appearance:',f)
  load('case-agent.html');open_demo();assert page.locator('#execute').is_disabled();click('#advance');click('#advance');assert page.locator('#execute').is_disabled();click('#approve');click('#execute');assert 'committed once' in text('#agent-status');click('#retry');assert 'Duplicate' in text('#agent-status');click('#restart');click('#advance');click('#advance');click('#approve');click('#execute');assert 'Duplicate' in text('#agent-status');assert page.locator('#experiment tbody tr').count()==1
  for i in [2,3,4]:
   select('#scenario',i);click('#advance');click('#advance');assert page.locator('#approve').is_disabled() and page.locator('#execute').is_disabled();assert 'Policy blocked' in text('#agent-status')

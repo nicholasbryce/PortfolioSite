@@ -423,59 +423,118 @@
   font-display: swap;
   font-weight: 400;
 }
-:root {
+html[data-theme="terminal"] {
+  color-scheme: dark;
+  --bg: #0b120f;
+  --surface: #101c16;
+  --surface2: #15231a;
+  --text: #e3eddd;
+  --muted: #b3c4b0;
+  --line: #38503e;
+  --accent: #b3e596;
   --terminal-display: "VT323", "Courier New", monospace;
   --terminal-label: "DM Mono", "Courier New", monospace;
 }
+html[data-theme="terminal"] body {
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, #b7f59705 3px 4px),
+    radial-gradient(ellipse at 30% 0%, #17291d, var(--bg) 54rem);
+}
+html[data-theme="terminal"] a { color: var(--accent); }
+html[data-theme="terminal"] .wordmark,
+html[data-theme="terminal"] .portfolio-nav nav a { color: var(--text); }
+html[data-theme="terminal"] .portfolio-nav nav a[aria-current="page"] { color: var(--accent); }
+html[data-theme="terminal"] .button-primary { color: #142217; }
+html[data-theme="terminal"] .button-quiet,
+html[data-theme="terminal"] .button-outline { color: var(--text); }
+html[data-theme="terminal"] .case-nav a { color: var(--accent); }
 .portfolio-nav .wordmark,
 .portfolio-nav nav,
 .featured-project .eyebrow,
 .project-walkthrough h2 {
   font-family: var(--terminal-label);
 }
-.recruiter-home .hero,
-.project-catalogue .page-intro {
-  --terminal-text: #e8f3d9;
-  --terminal-muted: #c7d9be;
-  --terminal-accent: #bce79d;
-  --terminal-border: #567654;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 3px, #d4ffbd08 3px 4px),
-    radial-gradient(ellipse at 18% 0%, #254b33, #12271e 72%);
-  border: 1px solid #294838;
-  color: var(--terminal-text);
-  padding-inline: clamp(18px, 5vw, 54px);
-}
-.recruiter-home .hero { margin-top: clamp(18px, 4vw, 40px); }
-.project-catalogue .page-intro {
-  padding-block: clamp(18px, 4vw, 34px);
+.recruiter-home .hero {
+  border-bottom: 1px solid var(--line);
+  margin-top: 0;
 }
 .recruiter-home .hero h1,
 .project-catalogue .page-intro h1,
 .project-title,
-.case-title {
+.case-title,
+.atlas-story-intro h1,
+.page-intro h1 {
   font-family: var(--terminal-display);
   font-weight: 400;
   letter-spacing: 0;
 }
 .recruiter-home .hero h1,
 .project-catalogue .page-intro h1 {
-  font-size: clamp(42px, 7.4vw, 78px);
-  line-height: .95;
+  font-size: clamp(44px, 7.6vw, 84px);
+  line-height: .98;
 }
-.recruiter-home .hero .home-role,
-.recruiter-home .hero .eyebrow { color: var(--terminal-accent); }
-.recruiter-home .hero .hero-lede,
-.recruiter-home .hero .home-proof span,
-.project-catalogue .page-intro p { color: var(--terminal-muted); }
-.recruiter-home .hero .home-proof { border-color: var(--terminal-border); }
-.recruiter-home .hero .button-primary {
-  background: var(--terminal-accent);
-  border-color: var(--terminal-accent);
-  color: #14271a;
-}
-.recruiter-home .hero .button-quiet { color: var(--terminal-text); }
-.recruiter-home .hero a:focus-visible { outline-color: var(--terminal-accent); }
 .project-title { font-size: clamp(28px, 4vw, 44px); }
 .project-toggle { border-radius: 3px; font-family: var(--terminal-label); }
 .project-catalogue .walkthrough-steps a { color: var(--accent); }
+.terminal-console {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font-family: var(--terminal-label);
+  font-size: clamp(.72rem, 2.4vw, .875rem);
+}
+.terminal-command {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(5px, 1.5vw, 14px);
+  padding-block: 8px;
+}
+.terminal-command input,
+.terminal-command button {
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+.terminal-command input {
+  width: 100%;
+  background: transparent;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  caret-color: var(--accent);
+}
+.terminal-command input::placeholder { color: var(--muted); opacity: 1; }
+.terminal-command button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.terminal-command button:hover { background: var(--surface2); }
+.terminal-command :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.terminal-output {
+  max-height: 9rem;
+  padding: 8px 0;
+  overflow: auto;
+  border-bottom: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
+.terminal-output p { margin: 2px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-output p {
+    animation: terminal-line-in 220ms ease-out both;
+    animation-delay: var(--terminal-delay);
+  }
+  @keyframes terminal-line-in {
+    from { opacity: 0; transform: translateY(.45em); }
+  }
+  .project-walkthrough {
+    animation: terminal-line-in 180ms ease-out both;
+  }
+}
+@media (max-width: 560px) {
+  .terminal-console { width: calc(100% - 36px); }
+}
