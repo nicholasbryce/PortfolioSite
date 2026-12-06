@@ -278,3 +278,34 @@
 .analysis-guide summary { cursor: pointer; font-weight: 700; }
 .analysis-guide dt { font-weight: 700; }
 .analysis-guide dd { margin: 2px 0 12px; }
+
+.portfolio-nav nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+.page-intro { margin-bottom: 24px; }
+.page-intro h1 {
+  font-size: clamp(38px, 5.5vw, 64px);
+  margin: 0 0 10px;
+}
+.page-intro p { max-width: 68ch; color: var(--muted); }
+.selected-cases h2 { font-size: 1.15rem; margin: 0; }
+.selected-cases h2 a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .topbar.portfolio-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    height: auto;
+    padding-block: 12px;
+  }
+  .topbar.portfolio-nav nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .portfolio-nav .theme-toggle { grid-column: 2; grid-row: 1; }
+}

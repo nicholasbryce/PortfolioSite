@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seven analyst case studies covering workflow design, AI evaluation, SQL, and acceptance testing.">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Case Studies | Nicholas Bryce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="editorial.css"></head>
+<body class="recruiter-home">
+  <div class="site-shell">
+<header class="topbar portfolio-nav">
+  <a class="wordmark" href="index.html" aria-label="Nicholas Bryce home"><span class="mark">NB</span><span>NICHOLAS BRYCE</span></a>
+  <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="case-studies.html" aria-current="page">Case Studies</a>
+      <a href="lab.html">Enterprise Atlas</a>
+      <a href="contact.html">Contact</a>
+  </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme"><span class="theme-icon">◐</span><span class="theme-label">Dark mode</span></button>
+</header>
+    <main id="top">
+      <section class="content-section section-wrap case-gallery" aria-labelledby="cases-title">
+        <div class="page-intro">
+          <h1 id="cases-title">Case Studies</h1>
+          <p>Seven examples of how I analyze workflows, evaluate AI outputs, and turn business rules into tests. Each opens with what it demonstrates and includes an optional demo.</p>
+        </div>
+        <div class="selected-cases">
+          <article class="portfolio-case">
+            <p class="work-skill">SQL and data quality</p>
+            <div>
+              <h2><a href="case-data.html">Validating licensing data with SQL <span aria-hidden="true">↗</span></a></h2>
+              <p>Check whether a licensing record has enough evidence to support a project charge.</p>
+            </div>
+          </article>
+          <article class="portfolio-case">
+            <p class="work-skill">Workflow design</p>
+            <div>
+              <h2><a href="case-process.html">Redesigning Software Licensing Approvals <span aria-hidden="true">↗</span></a></h2>
+              <p>Compare manual and proposed workflows, including who handles exceptions and approves release.</p>
+            </div>
+          </article>
+          <article class="portfolio-case">
+            <p class="work-skill">Applied AI</p>
+            <div>
+              <h2><a href="case-intelligence.html">Building an AI Knowledge Base for Enterprise Software <span aria-hidden="true">↗</span></a></h2>
+              <p>See how human review and a pilot scorecard can guide an AI-assisted workflow.</p>
+            </div>
+          </article>
+          <article class="portfolio-case">
+            <p class="work-skill">Acceptance testing</p>
+            <div>
+              <h2><a href="case-requirements.html">From Business Rules to Release Criteria <span aria-hidden="true">↗</span></a></h2>
+              <p>Follow an ownership rule through a failed test, a fix, and a simulated release decision.</p>
+            </div>
+          </article>
+          <article class="portfolio-case">
+            <p class="work-skill">Cost and sourcing analysis</p>
+            <div>
+              <h2><a href="case-finance.html">Comparing software licensing costs <span aria-hidden="true">↗</span></a></h2>
+              <p>Compare reuse, renewal, and purchase under supplier restrictions.</p>
+            </div>
+          </article>
+          <article class="portfolio-case">
+            <p class="work-skill">Automation controls</p>
+            <div>
+              <h2><a href="case-agent.html">Adding approval checks to procurement automation <span aria-hidden="true">↗</span></a></h2>
+              <p>See which procurement actions an agent can propose and which need human approval.</p>
+            </div>
+          </article>
+          <article class="portfolio-case">
+            <p class="work-skill">AI evaluation</p>
+            <div>
+              <h2><a href="case-retrieval.html">Testing an AI assistant’s policy answers <span aria-hidden="true">↗</span></a></h2>
+              <p>Compare policy answers and check their citations, access permissions, and reasons to abstain.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="content-section section-wrap" id="knowledge-base" aria-labelledby="knowledge-title">
+        <div class="section-heading"><h2 id="knowledge-title">Building an AI-assisted licensing knowledge base</h2></div>
+        <p class="eyebrow">Professional project · Engineering software</p>
+        <p>Licensing decisions depended on information spread across vendor, entitlement, user, project, procurement, and governance records. I developed an AI-assisted knowledge base that brought those categories together.</p>
+        <p>My contribution combined engineering software analysis, records standardization, and AI-assisted documentation. I also worked with engineering, IT, procurement, and vendors on licensing requirements and cost-allocation workflows.</p>
+        <details class="analysis-guide">
+          <summary>How I’d check whether a record can support a decision</summary>
+          <p><strong>Illustrative example based on the kinds of records I organized.</strong> Suppose a vendor record confirms that a license was purchased, but an internal record doesn’t identify the project using it. I’d keep the purchase evidence and flag the project assignment as unresolved.</p>
+          <p>That lets procurement verify the entitlement while Finance has a clear reason to hold the charge. I’d ask the project owner to verify the assignment before treating it as confirmed.</p>
+        </details>
+        <a class="text-link" href="case-intelligence.html#evidence">See how I’d evaluate a related AI workflow ↗</a>
+      </section>
+    </main>
+    <footer class="footer section-wrap"><a class="wordmark" href="#top"><span class="mark">NB</span><span>NICHOLAS BRYCE</span></a><span>© <span id="year"></span></span><a href="#top">BACK TO TOP ↑</a></footer>
+  </div>
+  <script src="home.js"></script>
+</body>
+</html>

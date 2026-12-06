@@ -21,11 +21,23 @@ with sync_playwright() as p:
   assert page.locator('.case-demo').get_attribute('open') is not None
  def text(s):return page.locator(s).inner_text()
  def select(s,v):page.locator(s).select_option(str(v))
- load('index.html')
- assert page.locator('.selected-cases h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == ['lab.html#delivery-brief','case-retrieval.html#evidence','case-requirements.html#evidence']
- assert page.locator('.home-feature a[href="lab.html"]').count()==1
+ tabs = ['index.html', 'case-studies.html', 'lab.html', 'contact.html']
+ for target in tabs:
+  load(target)
+  assert page.locator('.portfolio-nav nav a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == tabs
+  assert page.locator('.portfolio-nav [aria-current="page"]').get_attribute('href') == target
+ load('case-studies.html')
+ assert page.locator('.selected-cases h2 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == [
+  'case-data.html','case-process.html','case-intelligence.html','case-requirements.html','case-finance.html','case-agent.html','case-retrieval.html'
+ ]
  for f in ['data','process','intelligence','requirements','finance','agent','retrieval']:
-  load('index.html');assert page.locator(f'a[href="case-{f}.html"], a[href="case-{f}.html#evidence"]').count()==1;load(f'case-{f}.html');assert page.locator('#evidence').count()==1;assert page.locator('.case-demo').get_attribute('open') is None;click('#theme');click('#theme');print('PASS link target, collapsed demo, theme:',f)
+  load(f'case-{f}.html')
+  assert page.locator('#evidence').count()==1
+  assert page.locator('main a[href="case-studies.html"]').count()>=1
+  assert page.locator('.case-demo').get_attribute('open') is None
+  click('#theme')
+  click('#theme')
+  print('PASS case page, index link, collapsed demo, theme:',f)
  load('case-agent.html');open_demo();assert page.locator('#execute').is_disabled();click('#advance');click('#advance');assert page.locator('#execute').is_disabled();click('#approve');click('#execute');assert 'committed once' in text('#agent-status');click('#retry');assert 'Duplicate' in text('#agent-status');click('#restart');click('#advance');click('#advance');click('#approve');click('#execute');assert 'Duplicate' in text('#agent-status');assert page.locator('#experiment tbody tr').count()==1
  for i in [2,3,4]:
   select('#scenario',i);click('#advance');click('#advance');assert page.locator('#approve').is_disabled() and page.locator('#execute').is_disabled();assert 'Policy blocked' in text('#agent-status')
@@ -39,8 +51,8 @@ with sync_playwright() as p:
  assert d.value.suggested_filename=='retrieval-evaluation.json';print('PASS retrieval baseline failure, governed pass, depth, abstention, export')
  # Check mobile widths.
  page.set_viewport_size({'width':390,'height':844})
- for f in ['index','case-data','case-process','case-intelligence','case-requirements','case-finance','case-agent','case-retrieval']:
-  load(f+'.html');w=page.evaluate('({scroll:document.documentElement.scrollWidth,inner:innerWidth})');print('mobile',f,w);assert w['scroll']==w['inner']
+ for f in ['index','case-studies','lab','contact','case-data','case-process','case-intelligence','case-requirements','case-finance','case-agent','case-retrieval']:
+  load(f+'.html');w=page.evaluate('({scroll:document.documentElement.scrollWidth,inner:innerWidth})');print('mobile',f,w);assert w['scroll']==w['inner'];assert page.locator('.portfolio-nav nav').is_visible()
  assert not errors,errors
  b.close()
 server.shutdown()
