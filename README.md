@@ -13,10 +13,10 @@ Extract the ZIP into a directory and open `index.html`, or deploy the extracted 
 
 The first five retain the v10 shared enterprise engine. Enterprise Atlas connects those five through its session state. Cases 06 and 07 are separately scoped simulations, linked from the homepage and Atlas. The new experiments are not live AI or external integrations; all outputs, records and costs are synthetic. Case 07 uses deterministic term-frequency retrieval and predefined answer snippets, not embeddings or a language model. The small benchmark is not an independent holdout or production certification. The agent ledger is session-only; reload resets it. Both new studies include research links to IIBA, NIST and example job requirements.
 
-The site shell supports dark/light mode. Case-specific analytical canvases intentionally keep their assigned paper or console palette in either site mode. All seven illustrations are local SVG concept drawings. The figures use illustrative example values, not measured employer results.
+The site uses a light theme. Case-specific analytical canvases keep their assigned paper or console palette. All seven illustrations are local SVG concept drawings. The figures use illustrative example values, not measured employer results.
 
 ## Testing
-`python test_browser.py` tests the original five workbenches and shared atlas. `python test_new.py` tests new cases, theme controls, seven homepage link targets, SVG rendering and 390px viewport page widths. Requires Python Playwright and Chromium (default /usr/bin/chromium). These suites cover the workbenches and case navigation. The environment blocks localhost/file navigation, so tests inline packaged resources, rather than certify actual hosted navigation. No Firefox/Safari or production deployment test was performed. Tests omit external fonts.
+`python test_browser.py` tests the original five workbenches and shared atlas. `python test_new.py` tests new cases, theme controls, seven homepage link targets, 390px viewport page widths. Requires Python Playwright and Chromium (default /usr/bin/chromium). These suites cover the workbenches and case navigation. The environment blocks localhost/file navigation, so tests inline packaged resources, rather than certify actual hosted navigation. No Firefox/Safari or production deployment test was performed. Tests omit external fonts.
 
 The old v10 build scripts and unused PNGs are excluded from this deployment package so they cannot overwrite the updated pages. The original v10 ZIP remains unchanged.
 

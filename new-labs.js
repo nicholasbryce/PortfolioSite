@@ -1,6 +1,5 @@
 (()=>{'use strict';
-const root=document.querySelector('#experiment'), theme=document.documentElement, esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-try{theme.dataset.theme=localStorage.getItem('nb-theme')||'light'}catch{}document.querySelector('#theme').onclick=()=>{theme.dataset.theme=theme.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('nb-theme',theme.dataset.theme)}catch{}};
+const root=document.querySelector('#experiment'), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n.toLocaleString('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
 const metric=(k,v)=>`<div class="metric"><small>${k}</small><strong>${v}</strong></div>`;
 const btn=(id,label,disabled=false)=>`<button id="${id}" ${disabled?'disabled':''}>${label}</button>`;
