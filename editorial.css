@@ -320,29 +320,6 @@
 }
 #experience .timeline-main > p { margin-block: 4px 0; }
 
-.skill-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-block: 20px 32px;
-}
-.skill-jumps a {
-  border: 1px solid var(--line);
-  color: var(--accent);
-  padding: 8px 12px;
-}
-.skill-jumps a:hover { background: var(--surface2); }
-.skill-section {
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: clamp(14px, 4vw, 52px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  padding-block: 28px;
-  scroll-margin-top: 88px;
-}
-.skill-overview h2 { margin: 0; line-height: 1.2; }
-.skill-overview > p,
-.skill-projects p { color: var(--muted); margin: 6px 0 0; }
 .skill-visual {
   background: var(--surface2);
   border: 1px solid var(--line);
@@ -350,16 +327,6 @@
   padding: 14px;
 }
 .skill-visual figcaption { font-size: .875rem; font-weight: 700; }
-.workflow-visual {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-}
-.workflow-visual li { color: var(--text); font-size: .875rem; }
-.workflow-visual li + li::before { content: "→"; color: var(--accent); margin-right: 7px; }
 .reconciliation-visual {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -372,24 +339,6 @@
   background: repeating-linear-gradient(135deg, var(--muted) 0 2px, transparent 2px 5px);
 }
 .reconciliation-legend { list-style: none; padding: 0; margin: 0; font-size: .875rem; }
-.review-visual { margin: 8px 0 0; font-size: .875rem; }
-.review-visual div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-block: 5px; }
-.review-visual div + div { border-top: 1px solid var(--line); }
-.review-visual dd { color: var(--accent); font-weight: 700; margin: 0; }
-.skill-projects { list-style: none; margin: 0; padding: 0; }
-.skill-projects li { padding-block: 10px; }
-.skill-projects li + li { border-top: 1px solid var(--line); }
-.skill-projects a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 680px) {
-  .skill-section { grid-template-columns: 1fr; }
-}
-
-.skill-projects h3 { margin: 0; font-size: 1rem; }
-.skill-projects .project-skills {
-  color: var(--accent);
-  font-size: .85rem;
-  font-weight: 700;
-}
 .project-analysis { margin-block: 8px 4px; }
 .project-analysis summary { cursor: pointer; color: var(--text); font-size: .92rem; }
 .project-analysis dl {
@@ -399,3 +348,24 @@
 }
 .project-analysis dt { font-weight: 700; }
 .project-analysis dd { color: var(--muted); margin: 2px 0 10px; }
+
+.featured-project {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(18px, 3vw, 32px);
+}
+.featured-project-header {
+  display: grid;
+  align-items: start;
+  gap: 12px 24px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.featured-project-header h2 { font-size: clamp(22px, 3vw, 33px); line-height: 1.2; margin: 6px 0; }
+.featured-project-header p { margin: 4px 0 0; }
+.featured-project-header p:last-child { color: var(--muted); max-width: 68ch; }
+.featured-link { align-self: center; }
+.featured-project .project-analysis { margin-top: 14px; max-width: 72ch; }
+.featured-result { max-width: 540px; }
+@media (max-width: 760px) {
+  .featured-project-header { grid-template-columns: 1fr; }
+  .featured-link { justify-self: start; }
+}

@@ -23,224 +23,92 @@
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme"><span class="theme-icon">◐</span><span class="theme-label">Dark mode</span></button>
 </header>
     <main id="top">
-      <section class="content-section section-wrap skills-index" aria-labelledby="cases-title">
+      <section class="content-section section-wrap featured-projects" aria-labelledby="cases-title">
         <div class="page-intro">
-          <h1 id="cases-title">Three skills, seven case studies</h1>
-          <p>Start with a skill, then open a project to see how I analyzed the problem, what I decided, and what you can inspect. The simulations use fictional data.</p>
+          <h1 id="cases-title">Selected Projects</h1>
+          <p>Three projects that show how I design AI workflows, validate data, and define what automation can do safely.</p>
         </div>
-        <nav class="skill-jumps" aria-label="Skills">
-          <a href="#workflow">Workflow &amp; requirements</a>
-          <a href="#data-decisions">Data analysis</a>
-          <a href="#ai-evaluation">AI &amp; automation evaluation</a>
-        </nav>
 
-        <section class="skill-section" id="workflow" aria-labelledby="workflow-title">
-          <div class="skill-overview">
-            <h2 id="workflow-title">Design workflows and requirements</h2>
-            <p>I map who does what, define what the system should do, and turn that expectation into a test.</p>
-            <figure class="skill-visual">
-              <figcaption>How a handoff becomes a release criterion</figcaption>
-              <ol class="workflow-visual">
-                <li>Map the handoff</li>
-                <li>Name the owner</li>
-                <li>Test the rule</li>
-              </ol>
-            </figure>
+        <article class="featured-project" id="knowledge-base" aria-labelledby="knowledge-title">
+          <div class="featured-project-header">
+            <div>
+              <p class="eyebrow">Applied AI · Knowledge management · Evaluation</p>
+              <h2 id="knowledge-title">AI-assisted engineering knowledge base</h2>
+              <p>I built a knowledge base to bring fragmented licensing records together. The related work sample shows how I’d test AI suggestions before publishing them.</p>
+            </div>
+            <a class="button button-primary featured-link" href="case-intelligence.html#evidence">Open knowledge base project <span aria-hidden="true">↗</span></a>
           </div>
-          <ul class="skill-projects">
-            <li>
-              <h3><a href="case-process.html#evidence">Redesigning software licensing approvals</a></h3>
-              <p>Where should a licensing approval stop when information is missing?</p>
-              <p class="project-skills">Process mapping · Stakeholder ownership · Exception handling</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I compared the manual and proposed handoffs, then identified which team can resolve each gap. A missing project assignment goes to Data Stewardship, while Finance retains the release decision.</dd>
-                  <dt>Decision</dt>
-                  <dd>Make the exception an explicit step with an owner and a return path. The batch can reach Finance with a record of what was checked, who resolved it, and what remains open.</dd>
-                  <dt>Evidence</dt>
-                  <dd>Current- and future-state process map and ownership decisions. <a href="case-process.html#evidence">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-            <li>
-              <h3><a href="case-requirements.html#evidence">From business rules to release criteria</a></h3>
-              <p>How do you turn a policy into a release test?</p>
-              <p class="project-skills">Requirements writing · Acceptance testing · Defect analysis</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I turned conflicting project ownership into a concrete test. The example shows why choosing the first match can let an incorrect charge pass. I compared the failed run with the rerun after correcting the rule.</dd>
-                  <dt>Decision</dt>
-                  <dd>Require a unique eligible owner before allocating the charge. The simulated suite goes from four of five tests passing to five of five after the fix.</dd>
-                  <dt>Evidence</dt>
-                  <dd>User stories, acceptance criteria, and the release test results. <a href="case-requirements.html#evidence">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-            <li>
-              <h3><a href="case-agent.html#api-contract">Adding approval checks to procurement automation</a></h3>
-              <p>What should a workflow do when an availability check fails?</p>
-              <p class="project-skills">API requirements · Exception design · Approval controls</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I specified separate paths for a license that is available, a missing record, and a temporary outage. Those responses have different meanings and require different next steps.</dd>
-                  <dt>Decision</dt>
-                  <dd>Route an available license to Procurement for approval, send a missing record for verification, and allow one retry for a temporary outage before escalating. The lookup itself is read-only.</dd>
-                  <dt>Evidence</dt>
-                  <dd>Mock endpoint contract with HTTP responses and expected workflow actions. <a href="case-agent.html#api-contract">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-          </ul>
-        </section>
+          <details class="project-analysis">
+            <summary>Read the analysis and what’s inside</summary>
+            <dl>
+              <dt>Problem</dt>
+              <dd>Engineering software decisions depended on vendor, entitlement, project, and procurement records stored in different places.</dd>
+              <dt>My work</dt>
+              <dd>I developed the knowledge base and used generative AI to help standardize documentation and requirements analysis.</dd>
+              <dt>Decision illustrated in the simulation</dt>
+              <dd>Preserve the source record, let the system suggest a classification, and require an engineering reviewer to approve it before publication.</dd>
+              <dt>Evidence to inspect</dt>
+              <dd>The professional project summary, a proposed pilot scorecard, and a separate Python benchmark for checking citations and abstention.</dd>
+            </dl>
+          </details>
+        </article>
 
-        <section class="skill-section" id="data-decisions" aria-labelledby="data-title">
-          <div class="skill-overview">
-            <h2 id="data-title">Turn data into defensible decisions</h2>
-            <p>I use Python and SQL to validate records, make exceptions visible, and explain what the evidence supports.</p>
-            <figure class="skill-visual">
-              <figcaption>Five records from the mock licensing API</figcaption>
-              <div class="reconciliation-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <ul class="reconciliation-legend">
-                <li><strong>1 accepted</strong> · eligible to post</li>
-                <li><strong>1 held</strong> · owner missing</li>
-                <li><strong>3 rejected</strong> · duplicates or invalid charge</li>
-              </ul>
-            </figure>
+        <article class="featured-project" aria-labelledby="reconciliation-title">
+          <div class="featured-project-header">
+            <div>
+              <p class="eyebrow">API integration · Python · SQL</p>
+              <h2 id="reconciliation-title">From licensing API to a reconciled charge</h2>
+              <p>Follow five fictional records through a local API, Python validation, and a SQL decision about what Finance could post.</p>
+            </div>
+            <a class="button button-primary featured-link" href="case-data.html#api-reconciliation">Open reconciliation project <span aria-hidden="true">↗</span></a>
           </div>
-          <ul class="skill-projects">
-            <li>
-              <h3><a href="case-data.html#api-reconciliation">Validating licensing data with SQL</a></h3>
-              <p>Is the API record reliable enough to charge a project?</p>
-              <p class="project-skills">API ingestion · Python validation · SQL reconciliation</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I fetched five fictional records from a local API, classified duplicate IDs and invalid charges in Python, and used SQL to explain what could post. LIC-102 had an amount and a license ID, but no project owner.</dd>
-                  <dt>Decision</dt>
-                  <dd>Hold LIC-102 for ownership review. In the sample run, one record was accepted, one was held, and three were rejected. Only $125 was eligible to post.</dd>
-                  <dt>Evidence</dt>
-                  <dd>Runnable Python script, SQL query, JSON payload, and reconciliation results. <a href="case-data.html#api-reconciliation">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-            <li>
-              <h3><a href="case-finance.html#evidence">Comparing software licensing costs</a></h3>
-              <p>Which sourcing option is feasible under the supplier’s terms?</p>
-              <p class="project-skills">Options analysis · Cost modeling · Commercial constraints</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I compared reusing, renewing, and purchasing licenses. The model treats transfer restrictions as eligibility rules and shows cost estimates separately from realized savings.</dd>
-                  <dt>Decision</dt>
-                  <dd>Exclude any option the supplier terms rule out. Compare the remaining choices on demand, cost, risk, and timing before Procurement makes a commitment.</dd>
-                  <dt>Evidence</dt>
-                  <dd>Cost bridge and sourcing comparison, with sample assumptions and restrictions. <a href="case-finance.html#evidence">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-            <li>
-              <h3><a href="case-requirements.html#evidence">From business rules to release criteria</a></h3>
-              <p>What does a conflicting project assignment do to the numbers?</p>
-              <p class="project-skills">Data quality · Business rules · Financial controls</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I traced one ambiguous record from project ownership through the allocation rule. It is possible for a batch total to look plausible even when a charge is assigned to the wrong project.</dd>
-                  <dt>Decision</dt>
-                  <dd>Hold the ambiguous amount and keep it visible for reconciliation. Require verified ownership before including it in the amount eligible to post.</dd>
-                  <dt>Evidence</dt>
-                  <dd>The conflicting ownership test and its simulated release decision. <a href="case-requirements.html#evidence">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-          </ul>
-        </section>
+          <figure class="skill-visual featured-result">
+            <figcaption>Reconciliation result for five sample records</figcaption>
+            <div class="reconciliation-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <ul class="reconciliation-legend">
+              <li><strong>1 accepted</strong> · eligible to post</li>
+              <li><strong>1 held</strong> · owner missing</li>
+              <li><strong>3 rejected</strong> · duplicate IDs or invalid charge</li>
+            </ul>
+          </figure>
+          <details class="project-analysis">
+            <summary>Read the analysis and what’s inside</summary>
+            <dl>
+              <dt>Problem</dt>
+              <dd>A source system can confirm a license and amount while leaving Finance without enough evidence to charge a project.</dd>
+              <dt>My work</dt>
+              <dd>I built a runnable mock API and a Python validator, then used SQL to record the reason for each result and calculate the amount eligible to post.</dd>
+              <dt>Decision</dt>
+              <dd>Hold LIC-102 because the project owner is missing. Reject both records with the duplicate ID pending verification. The accepted charge totals $125.</dd>
+              <dt>Evidence to inspect</dt>
+              <dd>The API response, the Python script, the SQL query, and a record-by-record result you can reproduce locally.</dd>
+            </dl>
+          </details>
+        </article>
 
-        <section class="skill-section" id="ai-evaluation" aria-labelledby="ai-title">
-          <div class="skill-overview">
-            <h2 id="ai-title">Evaluate AI and automation</h2>
-            <p>I define what an AI workflow can do, what a reviewer must verify, and when the system should stop.</p>
-            <figure class="skill-visual">
-              <figcaption>When an AI workflow can proceed</figcaption>
-              <dl class="review-visual">
-                <div><dt>Supported by an authorized source</dt><dd>Answer with a citation</dd></div>
-                <div><dt>Evidence is incomplete</dt><dd>Abstain</dd></div>
-                <div><dt>The next step makes a commitment</dt><dd>Request approval</dd></div>
-              </dl>
-            </figure>
+        <article class="featured-project" aria-labelledby="procurement-title">
+          <div class="featured-project-header">
+            <div>
+              <p class="eyebrow">Workflow requirements · API contracts · Human approvals</p>
+              <h2 id="procurement-title">Procurement automation with approval controls</h2>
+              <p>See what a simulated agent can propose, how it responds to API failures, and when the decision belongs with Procurement.</p>
+            </div>
+            <a class="button button-primary featured-link" href="case-agent.html#api-contract">Open procurement project <span aria-hidden="true">↗</span></a>
           </div>
-          <ul class="skill-projects">
-            <li>
-              <h3><a href="case-intelligence.html#evidence">Building an AI knowledge base for enterprise software</a></h3>
-              <p>Where should AI assist, and what should a reviewer verify?</p>
-              <p class="project-skills">AI pilot design · Human review · Measurement</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I designed a simulated workflow in which the system suggests a classification and retains the source description. An engineering reviewer can approve or return the suggestion.</dd>
-                  <dt>Decision</dt>
-                  <dd>Compare assisted classification quality and review time with a manual baseline. Require recorded approval before publishing and investigate failures before expanding the pilot.</dd>
-                  <dt>Evidence</dt>
-                  <dd>Review workflow and proposed pilot scorecard, informed by the professional knowledge-base project. <a href="case-intelligence.html#evidence">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-            <li>
-              <h3><a href="case-retrieval.html#python-evaluation">Testing an AI assistant’s policy answers</a></h3>
-              <p>How can an answer with a citation still fail?</p>
-              <p class="project-skills">Python evaluation · Source verification · Failure diagnosis</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I separated checks for citation presence and source permissions from whether the citation supports the claim. In one fixture, the model cited a valid policy that said nothing about its claimed retention period.</dd>
-                  <dt>Decision</dt>
-                  <dd>Flag the answer for failing the expected-abstention check and send source support to human review. Rerun after checking what evidence the system retrieves and how it responds when evidence is missing.</dd>
-                  <dt>Evidence</dt>
-                  <dd>Python evaluator, fictional policy fixtures, and the sample report. <a href="case-retrieval.html#python-evaluation">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-            <li>
-              <h3><a href="case-agent.html#evidence">Adding approval checks to procurement automation</a></h3>
-              <p>Which decisions can an agent make without committing the business?</p>
-              <p class="project-skills">Agent workflow design · Control design · Exception testing</p>
-              <details class="project-analysis">
-                <summary>Read how I approached it</summary>
-                <dl>
-                  <dt>What I checked</dt>
-                  <dd>I separated proposing a next step from authorizing an action. The simulation considers missing evidence, restricted entitlements, budget limits, or a tool outage before any commitment.</dd>
-                  <dt>Decision</dt>
-                  <dd>Allow the agent to prepare a proposal. Require authorization for the simulated action and keep an audit trail of approvals, holds, and failures.</dd>
-                  <dt>Evidence</dt>
-                  <dd>Policy decision table, approval gate, exception scenarios, and simulated audit log. <a href="case-agent.html#evidence">Open work sample ↗</a></dd>
-                </dl>
-              </details>
-            </li>
-          </ul>
-        </section>
-      </section>
-      <section class="content-section section-wrap" id="knowledge-base" aria-labelledby="knowledge-title">
-        <div class="section-heading"><h2 id="knowledge-title">Building an AI-assisted licensing knowledge base</h2></div>
-        <p class="eyebrow">Professional project · Engineering software</p>
-        <p>Licensing decisions depended on information spread across vendor, entitlement, user, project, procurement, and governance records. I developed an AI-assisted knowledge base that brought those categories together.</p>
-        <p>My contribution combined engineering software analysis, records standardization, and AI-assisted documentation. I also worked with engineering, IT, procurement, and vendors on licensing requirements and cost-allocation workflows.</p>
-        <details class="analysis-guide">
-          <summary>How I’d check whether a record can support a decision</summary>
-          <p><strong>Illustrative example based on the kinds of records I organized.</strong> Suppose a vendor record confirms that a license was purchased, but an internal record doesn’t identify the project using it. I’d keep the purchase evidence and flag the project assignment as unresolved.</p>
-          <p>That lets procurement verify the entitlement while Finance has a clear reason to hold the charge. I’d ask the project owner to verify the assignment before treating it as confirmed.</p>
-        </details>
-        <a class="text-link" href="case-intelligence.html#evidence">See how I’d evaluate a related AI workflow ↗</a>
+          <details class="project-analysis">
+            <summary>Read the analysis and what’s inside</summary>
+            <dl>
+              <dt>Problem</dt>
+              <dd>A licensing request can look routine even when the vendor record is missing, a budget limit applies, or an upstream service is down.</dd>
+              <dt>My work</dt>
+              <dd>I defined a read-only availability endpoint, mapped API responses to workflow actions, and specified who can approve a commitment.</dd>
+              <dt>Decision</dt>
+              <dd>Draft a request when a license is available. Send missing records for review. Retry a temporary service failure once, then escalate if it persists. Require approval before any simulated transfer.</dd>
+              <dt>Evidence to inspect</dt>
+              <dd>The sample endpoint, response contract, approval gate, and interactive audit trail.</dd>
+            </dl>
+          </details>
+        </article>
       </section>
     </main>
     <footer class="footer section-wrap"><a class="wordmark" href="#top"><span class="mark">NB</span><span>NICHOLAS BRYCE</span></a><span>© <span id="year"></span></span><a href="#top">BACK TO TOP ↑</a></footer>

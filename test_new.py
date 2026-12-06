@@ -27,15 +27,12 @@ with sync_playwright() as p:
   assert page.locator('.portfolio-nav nav a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))") == tabs
   assert page.locator('.portfolio-nav [aria-current="page"]').get_attribute('href') == target
  load('case-studies.html')
- assert page.locator('.skill-section').count()==3
- assert [section.locator('.skill-projects li').count() for section in page.locator('.skill-section').all()]==[3,3,3]
- assert page.locator('.project-analysis').count()==9
+ assert page.locator('.featured-project').count()==3
+ assert page.locator('.project-analysis').count()==3
  page.locator('.project-analysis summary').first.click()
  assert page.locator('.project-analysis[open]').count()==1
- links = page.locator('.skill-projects h3 a').evaluate_all("(links) => links.map(link => link.getAttribute('href'))")
- assert {link.split('#')[0] for link in links} == {
-  'case-data.html','case-process.html','case-intelligence.html','case-requirements.html','case-finance.html','case-agent.html','case-retrieval.html'
- }
+ links = page.locator('.featured-link').evaluate_all("(links) => links.map(link => link.getAttribute('href'))")
+ assert links == ['case-intelligence.html#evidence','case-data.html#api-reconciliation','case-agent.html#api-contract']
  for link in set(links):
   destination, anchor = link.split('#')
   load(destination)
