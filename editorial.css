@@ -604,6 +604,38 @@ html[data-theme="terminal"] .button-quiet,
 html[data-theme="terminal"] .button-outline { color: var(--text); }
 html[data-theme="terminal"] .case-nav a { color: var(--accent); }
 :root[data-theme="terminal"] [data-case] { --case-accent: var(--accent); }
+html[data-theme="terminal"] [data-case="0"] {
+  --viz-canvas: #f8f7f3;
+  --viz-panel: #fdfbf6;
+  --viz-node: #eeece4;
+  --viz-selected: #e2ebe7;
+  --viz-ink: #233643;
+  --viz-muted: #4c6272;
+  --viz-line: #b0b9bc;
+  --viz-dim: #506576;
+  --viz-control: #294968;
+  --viz-success: #245a5a;
+  --viz-warning: #855417;
+  --viz-error: #88462f;
+}
+html[data-theme="terminal"] [data-case="0"] .labwrap .atlas {
+  border-radius: 8px;
+}
+html[data-theme="terminal"] [data-case="0"] .wb {
+  font-family: var(--terminal-label);
+}
+html[data-theme="terminal"] [data-case="0"] .wb h2 {
+  font-family: var(--terminal-display);
+  font-weight: 400;
+}
+html[data-theme="terminal"] [data-case="0"] .wb-split > div {
+  background: var(--viz-panel);
+}
+html[data-theme="terminal"] [data-case="0"] .identity-evidence {
+  background: var(--viz-selected);
+  border-color: var(--viz-line);
+  color: var(--viz-ink);
+}
 html[data-theme="terminal"] .terminal-command {
   background: var(--surface);
   padding-inline: clamp(8px, 2vw, 16px);
