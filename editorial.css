@@ -373,7 +373,8 @@
 .project-analysis dt { font-weight: 700; }
 .project-analysis dd { color: var(--muted); margin: 2px 0 10px; }
 
-.project-catalogue main {
+.project-catalogue main,
+.contact-page main {
   isolation: isolate;
   overflow: clip;
   position: relative;
@@ -402,6 +403,28 @@
   .catalogue-landscape { opacity: .46; }
   .project-catalogue .featured-projects::before {
     background: linear-gradient(90deg, transparent, #f8f7f3a8 8%, #f8f7f3a8 92%, transparent);
+  }
+}
+.contact-page .page-intro { min-height: clamp(360px, 40vw, 545px); }
+.contact-landscape {
+  height: clamp(620px, 62vw, 890px);
+  object-position: 41% center;
+  opacity: .84;
+}
+.contact-page main::before {
+  background:
+    linear-gradient(to bottom, transparent 470px, #f8f7f3eb 660px, #f8f7f3f5 870px, transparent 980px),
+    linear-gradient(90deg, transparent, #f8f7f3b8 13%, #f8f7f39c 43%, transparent 69%);
+  content: "";
+  inset: 0 0 auto;
+  height: 980px;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+@media (max-width: 760px) {
+  .contact-page main::before {
+    background: linear-gradient(to bottom, #f8f7f3a8, #f8f7f36b 320px, #f8f7f3eb 520px, transparent 980px);
   }
 }
 .project-catalogue .featured-projects { max-width: 1040px; }
