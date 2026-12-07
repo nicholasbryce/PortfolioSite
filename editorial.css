@@ -429,12 +429,26 @@
 }
 .featured-project-header::-webkit-details-marker { display: none; }
 .featured-project-header:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.featured-project-header img {
-  width: 100%;
-  height: auto;
-  display: block;
+.project-ascii {
+  align-items: center;
+  aspect-ratio: 8 / 5;
+  background-color: #f8f7f3;
+  background-image: radial-gradient(#8a81752c 1px, transparent 1px);
+  background-size: 9px 9px;
   border: 1px solid var(--line);
+  color: #2c3f4c;
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
 }
+.project-ascii-diagram {
+  font-family: var(--terminal-label);
+  font-size: min(4.25cqw, 14px);
+  line-height: 1.35;
+  white-space: pre;
+}
+.project-ascii b { color: #245a5a; }
+.project-ascii em { color: #85452d; font-style: normal; font-weight: 700; }
 .project-heading { display: grid; gap: 6px; }
 .project-title { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.12; }
 .project-description { color: var(--muted); }
@@ -469,7 +483,7 @@
 #work-context, #pilot-scorecard, #classification-demo, #python-validation, #sql-decision, #approval-demo, #agent-audit { scroll-margin-top: 88px; }
 @media (max-width: 580px) {
   .featured-project-header { grid-template-columns: minmax(0, 1fr) auto; }
-  .featured-project-header img { grid-column: 1 / -1; }
+  .project-ascii { grid-column: 1 / -1; }
   .project-description { font-size: .92rem; }
 }
 
