@@ -427,9 +427,39 @@
   background: radial-gradient(ellipse 68% 46% at 14% 24%, #f8f7f3 23%, #f8f7f3c7 50%, transparent 85%);
 }
 .contact-page #experience {
-  background: #f8f7f3ed;
-  box-shadow: 0 0 30px 18px #f8f7f3bd;
+  background: #f8f7f3;
+  border: 1px solid var(--line);
+  margin-block: 0 clamp(36px, 6vw, 84px);
+  padding: clamp(20px, 4vw, 52px);
+  width: min(940px, calc(100% - 32px));
 }
+.contact-page #experience > p {
+  color: var(--muted);
+  margin-block: 8px 24px;
+  max-width: 68ch;
+}
+.contact-page .timeline-item {
+  display: block;
+  padding-block: 22px;
+}
+.contact-page .role-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 10px;
+}
+.contact-page .role-heading h3 { margin: 0; }
+.contact-page .profile-details {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 16px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  margin: 0;
+  padding-top: 22px;
+}
+.contact-page .profile-details dt { font-weight: 700; }
+.contact-page .profile-details dd { margin: 4px 0 0; }
 @media (max-width: 760px) {
   .contact-page .page-intro {
     background: linear-gradient(#f8f7f3e8 10%, #f8f7f3bc 58%, transparent);
