@@ -437,12 +437,12 @@
 }
 html[data-theme="terminal"] {
   color-scheme: light;
-  --bg: #f6f1e6;
-  --surface: #fffaf1;
-  --surface2: #ebe7dc;
+  --bg: #f8f7f3;
+  --surface: #fdfcf9;
+  --surface2: #efeeea;
   --text: #263342;
   --muted: #505a64;
-  --line: #b8b6aa;
+  --line: #b8b9b6;
   --accent: #254a70;
   --terminal-display: "VT323", "Courier New", monospace;
   --terminal-label: "DM Mono", "Courier New", monospace;
