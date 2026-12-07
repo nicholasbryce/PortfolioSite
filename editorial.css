@@ -768,3 +768,48 @@ html[data-theme="terminal"] .terminal-output {
     from { opacity: 0; transform: translateY(3rem); }
   }
 }
+
+.pilot-workflow {
+  background: #f8f7f3;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-block: 28px;
+  padding: clamp(18px, 4vw, 44px);
+  scroll-margin-top: 110px;
+}
+.pilot-workflow > p { max-width: 76ch; }
+.pilot-controls {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  margin-block: 22px;
+}
+.pilot-controls label { display: grid; gap: 6px; color: var(--muted); min-width: 0; }
+.pilot-controls select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  min-width: 0;
+  padding: 10px;
+  width: 100%;
+}
+.pilot-readout {
+  background-color: #f3f2eb;
+  background-image: radial-gradient(#52698039 .8px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: clamp(14px, 3vw, 24px);
+}
+.pilot-decision { color: #245a5a; }
+.pilot-metrics {
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 12px 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  margin: 14px 0 0;
+  padding-top: 14px;
+}
+.pilot-metrics dt { color: var(--muted); font-size: .85rem; }
+.pilot-metrics dd { font-weight: 700; margin: 4px 0 0; }

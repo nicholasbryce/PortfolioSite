@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Adding approval checks to procurement automation | Nicholas Bryce</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="editorial.css"><link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<!doctype html><html lang="en" data-theme="terminal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Launch and scale a procurement pilot | Nicholas Bryce</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="editorial.css"><link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head><body data-case="5"><header class="topbar portfolio-nav">
   <a class="wordmark" href="index.html" aria-label="Nicholas Bryce home"><img class="site-logo" src="images/nb-logo.svg" width="35" height="39" alt="" decoding="async"><span>NICHOLAS BRYCE</span></a>
   <nav aria-label="Main navigation">
@@ -6,7 +6,20 @@
       <a href="case-studies.html" aria-current="page">Case Studies</a>
       <a href="contact.html">Contact</a>
   </nav>
-</header><main id="top" class="labwrap"><a href="case-studies.html">← Portfolio case studies</a><h1 class="case-title">Adding approval checks to procurement automation</h1><p class="case-problem">Governed agentic procurement orchestration</p><p class="muted">Independent portfolio simulation using fictional enterprise data. No live procurement systems, private records or employer deployment claims.</p><section class="panel competency-evidence" id="evidence">
+</header><main id="top" class="labwrap"><a href="case-studies.html">← Portfolio case studies</a><h1 class="case-title">Launch and scale a procurement pilot</h1><p class="case-problem">Choose an intake segment, test its approval policy, and decide whether to expand the pilot.</p>
+<section class="pilot-workflow" id="project-workflow" data-workflow="rollout" aria-labelledby="pilot-title">
+  <h2 id="pilot-title">Try the decision</h2>
+  <p>Procurement wants fewer routine requests stuck in inboxes. Start with repeat purchases from approved suppliers and keep high-risk intake with specialists. The pilot sends structured requests to reviewers and records who approved each decision.</p>
+<form class="pilot-controls">
+<label>Intake segment<select name="segment"><option value="repeat">Repeat purchases</option><option value="new">New suppliers</option></select></label>
+<label>Pilot checkpoint<select name="checkpoint"><option value="early">Week 2 · first readout</option><option value="later">Week 4 · after iteration</option></select></label>
+</form>
+<div class="pilot-readout" aria-live="polite"></div>
+<p><strong>Launch plan.</strong> Week 1: Procurement maps exceptions and Finance signs off on approval rules. Week 2: Operations trains requesters and records feedback. Week 4: Product and Engineering review stalled requests before deciding whether to expand.</p>
+<p><strong>Expansion gate.</strong> At least 70% adoption, at least 25% faster median approval, and zero bypassed approvals. Sample pilot data is synthetic. A faster path alone is insufficient to expand.</p>
+  <noscript><p>Enable JavaScript to compare scenarios. The approach and supporting evidence are below.</p></noscript>
+</section>
+<p class="muted">Independent portfolio simulation using fictional enterprise data. No live procurement systems, private records or employer deployment claims.</p><section class="panel competency-evidence" id="evidence">
 <div class="analysis-guide">
   <h2>What this example shows</h2>
   <p><strong>Which steps can an agent take on its own?</strong> Compare an ordinary request with a restricted or over-budget one. Check who can approve the action and what the audit trail records.</p>
@@ -38,4 +51,4 @@
   <a class="wordmark" href="index.html" aria-label="Nicholas Bryce home"><img class="site-logo" src="images/nb-logo.svg" width="35" height="39" alt="" decoding="async"><span>NICHOLAS BRYCE</span></a>
   <a href="#top">BACK TO TOP ↑</a>
 </footer>
-<script src="new-labs.js"></script><script src="walkthrough-links.js"></script><script src="terminal.js"></script></body></html>
+<script src="new-labs.js"></script><script src="walkthrough-links.js"></script><script src="pilot-workflows.js"></script><script src="terminal.js"></script></body></html>
