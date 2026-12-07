@@ -405,7 +405,10 @@
     background: linear-gradient(90deg, transparent, #f8f7f3a8 8%, #f8f7f3a8 92%, transparent);
   }
 }
-.contact-page .page-intro { min-height: clamp(360px, 40vw, 545px); }
+.contact-page .page-intro {
+  margin-bottom: 12px;
+  padding-bottom: 20px;
+}
 .contact-landscape {
   clip-path: inset(0);
   inset: 0;
