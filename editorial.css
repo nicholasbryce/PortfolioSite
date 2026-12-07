@@ -373,6 +373,37 @@
 .project-analysis dt { font-weight: 700; }
 .project-analysis dd { color: var(--muted); margin: 2px 0 10px; }
 
+.project-catalogue main {
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+}
+.catalogue-landscape {
+  height: clamp(570px, 75vw, 1000px);
+  inset: 0 0 auto;
+  mask-image: linear-gradient(transparent, #000 9%, #000 70%, transparent);
+  object-fit: cover;
+  object-position: center top;
+  opacity: .76;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: -2;
+}
+.project-catalogue .featured-projects::before {
+  background: linear-gradient(90deg, transparent, #f8f7f3b5 11%, #f8f7f3b5 89%, transparent);
+  content: "";
+  inset: 0 max(0px, calc((100% - 1200px) / 2));
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+@media (max-width: 760px) {
+  .catalogue-landscape { opacity: .46; }
+  .project-catalogue .featured-projects::before {
+    background: linear-gradient(90deg, transparent, #f8f7f3a8 8%, #f8f7f3a8 92%, transparent);
+  }
+}
 .project-catalogue .featured-projects { max-width: 1040px; }
 .project-catalogue .page-intro { padding-bottom: 12px; }
 .project-catalogue .page-intro h1,
