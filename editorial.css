@@ -407,24 +407,32 @@
 }
 .contact-page .page-intro { min-height: clamp(360px, 40vw, 545px); }
 .contact-landscape {
-  height: clamp(620px, 62vw, 890px);
-  object-position: 41% center;
-  opacity: .84;
-}
-.contact-page main::before {
-  background:
-    linear-gradient(to bottom, transparent 470px, #f8f7f3eb 660px, #f8f7f3f5 870px, transparent 980px),
-    linear-gradient(90deg, transparent, #f8f7f3b8 13%, #f8f7f39c 43%, transparent 69%);
-  content: "";
-  inset: 0 0 auto;
-  height: 980px;
+  clip-path: inset(0);
+  inset: 0;
   pointer-events: none;
   position: absolute;
   z-index: -1;
 }
+.contact-landscape img {
+  display: block;
+  height: 100svh;
+  object-fit: cover;
+  object-position: 40% center;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+.contact-page .page-intro {
+  background: radial-gradient(ellipse 68% 46% at 14% 24%, #f8f7f3 23%, #f8f7f3c7 50%, transparent 85%);
+}
+.contact-page #experience {
+  background: #f8f7f3ed;
+  box-shadow: 0 0 30px 18px #f8f7f3bd;
+}
 @media (max-width: 760px) {
-  .contact-page main::before {
-    background: linear-gradient(to bottom, #f8f7f3a8, #f8f7f36b 320px, #f8f7f3eb 520px, transparent 980px);
+  .contact-page .page-intro {
+    background: linear-gradient(#f8f7f3e8 10%, #f8f7f3bc 58%, transparent);
   }
 }
 .project-catalogue .featured-projects { max-width: 1040px; }
