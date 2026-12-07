@@ -6,19 +6,26 @@
       <a href="case-studies.html" aria-current="page">Case Studies</a>
       <a href="contact.html">Contact</a>
   </nav>
-</header><main id="top" class="labwrap"><a href="case-studies.html">← Portfolio case studies</a><h1 class="case-title">Launch and scale a procurement pilot</h1><p class="case-problem">Choose an intake segment, test its approval policy, and decide whether to expand the pilot.</p>
+</header><main id="top" class="labwrap"><a href="case-studies.html">← Portfolio case studies</a><h1 class="case-title">Launch and scale a procurement pilot</h1><p class="case-problem">When is a procurement workflow ready to expand beyond its first team?</p>
+<p class="muted">This independent simulation uses fictional requests and pilot results. I’d start with repeat purchases from approved suppliers, where the request and approval rules are easier to verify, and keep new suppliers in specialist review until the controls are proven.</p>
 <section class="pilot-workflow" id="project-workflow" data-workflow="rollout" aria-labelledby="pilot-title">
-  <h2 id="pilot-title">Try the decision</h2>
-  <p>Procurement wants fewer routine requests stuck in inboxes. Start with repeat purchases from approved suppliers and keep high-risk intake with specialists. The pilot sends structured requests to reviewers and records who approved each decision.</p>
+  <h2 id="pilot-title">Compare pilot checkpoints</h2>
+  <p>Choose an intake segment and a checkpoint. Adoption is the share of eligible requests using the workflow. Approval time compares the same segment before and during the pilot. A bypass means a request skipped a required approval.</p>
+<p><strong>How to read the result.</strong> Expand only when at least 70% of eligible requests use the workflow, median approval time improves by at least 25%, and no approvals were bypassed. A bypass pauses the rollout even if the workflow is faster.</p>
 <form class="pilot-controls">
 <label>Intake segment<select name="segment"><option value="repeat">Repeat purchases</option><option value="new">New suppliers</option></select></label>
 <label>Pilot checkpoint<select name="checkpoint"><option value="early">Week 2 · first readout</option><option value="later">Week 4 · after iteration</option></select></label>
 </form>
 <div class="pilot-readout" aria-live="polite"></div>
 <p><strong>Launch plan.</strong> Week 1: Procurement maps exceptions and Finance signs off on approval rules. Week 2: Operations trains requesters and records feedback. Week 4: Product and Engineering review stalled requests before deciding whether to expand.</p>
-<p><strong>Expansion gate.</strong> At least 70% adoption, at least 25% faster median approval, and zero bypassed approvals. Sample pilot data is synthetic. A faster path alone is insufficient to expand.</p>
+
   <noscript><p>Enable JavaScript to compare scenarios. The approach and supporting evidence are below.</p></noscript>
 </section>
+<section class="analysis-guide" aria-label="Supporting evidence">
+  <h2>Test the approval controls</h2>
+  <p>The scorecard above answers whether to expand the pilot. The technical demo below answers whether one request is allowed to proceed. Use its availability responses and audit trail to see how an individual request can be drafted, held for review, or authorized.</p>
+</section>
+
 <p class="muted">Independent portfolio simulation using fictional enterprise data. No live procurement systems, private records or employer deployment claims.</p><section class="panel competency-evidence" id="evidence">
 <div class="analysis-guide">
   <h2>What this example shows</h2>

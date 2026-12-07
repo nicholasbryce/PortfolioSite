@@ -6,19 +6,26 @@
       <a href="case-studies.html" aria-current="page">Case Studies</a>
       <a href="contact.html">Contact</a>
   </nav>
-</header><main id="top" class="labwrap"><a class="case-back" href="case-studies.html">← Portfolio case studies</a><p class="eyebrow">CASE STUDY 01 / DATA ARCHITECTURE / SQL / GOVERNANCE</p><h1 class="case-title">Prove a finance integration is ready</h1><p class="case-problem">Walk a controller through ERP mapping, posting controls, and what the integration is worth.</p>
+</header><main id="top" class="labwrap"><a class="case-back" href="case-studies.html">← Portfolio case studies</a><p class="eyebrow">CASE STUDY 01 / DATA ARCHITECTURE / SQL / GOVERNANCE</p><h1 class="case-title">Prove a finance integration is ready</h1><p class="case-problem">Which licensing charges can Finance safely send to its accounting system, and is the integration worth running?</p>
+<p class="muted">This independent work sample uses fictional licensing records. It demonstrates how I’d translate a controller’s posting rules into an integration design and show whether the expected time savings justify the ongoing cost.</p>
 <section class="pilot-workflow" id="project-workflow" data-workflow="finance" aria-labelledby="pilot-title">
-  <h2 id="pilot-title">Try the decision</h2>
-  <p>A controller wants to post licensing charges to the ERP without losing the audit trail. I’d confirm the project owner, ERP cost-centre mapping, duplicate handling, and what Finance must approve before any write is enabled.</p>
+  <h2 id="pilot-title">Test posting eligibility and the business case</h2>
+  <p>Pick a record to see whether it can enter the test export. Then vary monthly volume to estimate the value of automating the review. The posting result applies to the selected record; the savings estimate applies to the whole monthly workload.</p>
+<p><strong>How to read the result.</strong> The estimate uses 4 manual minutes versus 1.5 assisted minutes per record, at $60 per hour and $600 per month to run the integration. Net value subtracts that operating cost and excludes one-time implementation costs.</p>
 <form class="pilot-controls">
 <label>Posting scenario<select name="scenario"><option value="clean">Verified project and mapping</option><option value="missing">Owner missing</option><option value="duplicate">Duplicate licence ID</option></select></label>
 <label>Monthly licence records<select name="volume"><option value="100">100</option><option value="400">400</option><option value="1000">1,000</option></select></label>
 </form>
 <div class="pilot-readout" aria-live="polite"></div>
 <p><strong>Activation plan.</strong> Validate a sandbox export against the controller’s expected ledger, test a duplicate retry, and get sign-off on how held records are resolved before allowing production writes. Hand the signed mapping and exception queue to Implementation.</p>
-<p><strong>Value model.</strong> Illustrative assumptions: 4 manual minutes versus 1.5 assisted minutes per record, $60 per hour, and $600 monthly run cost. The estimate excludes implementation costs.</p>
+
   <noscript><p>Enable JavaScript to compare scenarios. The approach and supporting evidence are below.</p></noscript>
 </section>
+<section class="analysis-guide" aria-label="Supporting evidence">
+  <h2>Trace the rules back to the data</h2>
+  <p>The posting decisions above come from the five-record sample below. Follow the API response through Python validation and SQL posting rules. The separate 120-event workbench tests why an ambiguous identity must be resolved before usage is allocated.</p>
+</section>
+
 <p class="muted">Fictional recreation based on professional experience. The technical demonstration is an independent portfolio experiment; no internal company records or architecture.</p><section class="panel competency-evidence" id="evidence">
 <div class="analysis-guide">
   <h2>What this example shows</h2>

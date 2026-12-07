@@ -18,7 +18,7 @@
     const passes = assisted.correct >= 18 && !assisted.guesses && assisted.minutes < manual.minutes;
     return {
       decision: !qualified ? 'Continue discovery' : passes ? 'Pilot this cohort' : 'Hold this cohort',
-      detail: !qualified ? 'Confirm budget and the decision owner before booking a pilot kickoff.'
+      detail: !qualified ? 'Confirm the budget, who can authorize the pilot, and when a decision is needed before booking kickoff.'
         : passes ? 'Run a small, reviewer-gated pilot. Keep policy conflicts out of scope.'
           : 'Send the conflicting examples to Product. Add a current-policy check and retest before launch.',
       metrics: [
@@ -59,7 +59,7 @@
       decision: bypasses ? 'Pause and repair controls' : expand ? 'Expand to the next cohort' : 'Keep the pilot scoped',
       detail: bypasses ? 'Inspect the bypass in the audit trail and rerun approval tests before accepting new intake.'
         : expand ? 'Add another repeat-purchase team. Keep new suppliers in specialist review.'
-          : 'Ask requesters where intake stalled, revise the workflow, then measure adoption again.',
+          : 'At least one expansion threshold is unmet. Use requester feedback to address the gap and measure again at the next checkpoint.',
       metrics: [
         ['Eligible requests using the workflow', `${adoption}%`],
         ['Median approval time', `${baseline} h → ${assisted} h · ${Math.round(faster * 100)}% faster`],
