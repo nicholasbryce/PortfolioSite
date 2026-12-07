@@ -481,26 +481,33 @@
 }
 .featured-project-header::-webkit-details-marker { display: none; }
 .featured-project-header:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.project-ascii {
-  align-items: center;
-  aspect-ratio: 8 / 5;
-  background-color: #f8f7f3;
-  background-image: radial-gradient(#8a81752c 1px, transparent 1px);
-  background-size: 9px 9px;
+.project-catalogue .portfolio-intro {
+  background: #f8f7f3;
+  border-radius: 6px;
+  padding: clamp(20px, 4vw, 40px);
+  width: min(940px, calc(100% - 32px));
+}
+.project-catalogue .portfolio-intro p {
+  color: var(--text);
+  font-size: 1rem;
+  max-width: 62ch;
+}
+.project-chart {
+  background: #f8f7f3;
   border: 1px solid var(--line);
-  color: #2c3f4c;
-  container-type: inline-size;
+  border-radius: 6px;
   display: grid;
-  justify-items: center;
+  gap: 10px;
+  padding: 14px;
+  font-size: .8rem;
+  line-height: 1.4;
 }
-.project-ascii-diagram {
-  font-family: var(--terminal-label);
-  font-size: min(4.25cqw, 14px);
-  line-height: 1.35;
-  white-space: pre;
-}
-.project-ascii b { color: #245a5a; }
-.project-ascii em { color: #85452d; font-style: normal; font-weight: 700; }
+.chart-title { font-weight: 700; }
+.chart-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
+.chart-track { background: #e7e5dd; grid-column: 1 / -1; height: 7px; }
+.chart-track > span { background: var(--accent); display: block; height: 100%; width: var(--bar); }
+.chart-row + .chart-row .chart-track > span { background: #85543d; }
+.chart-note { color: var(--muted); font-size: .72rem; }
 .project-heading { display: grid; gap: 6px; }
 .project-title { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.12; }
 .project-description { color: var(--muted); }
@@ -535,7 +542,7 @@
 
 ::highlight(project-untyped) { color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
-  .featured-project[open] > summary .project-ascii,
+  .featured-project[open] > summary .project-chart,
   .featured-project[open] .featured-result {
     animation: project-image-in 2s ease-out both;
   }
@@ -550,7 +557,7 @@
 #work-context, #pilot-scorecard, #classification-demo, #python-validation, #sql-decision, #approval-demo, #agent-audit { scroll-margin-top: 88px; }
 @media (max-width: 580px) {
   .featured-project-header { grid-template-columns: minmax(0, 1fr) auto; }
-  .project-ascii { grid-column: 1 / -1; }
+  .project-chart { grid-column: 1 / -1; }
   .project-description { font-size: .92rem; }
 }
 
