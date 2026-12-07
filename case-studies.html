@@ -46,27 +46,19 @@
             <span class="project-toggle" aria-hidden="true"></span>
           </summary>
           <div class="project-walkthrough">
-            <h2>Would you publish this classification?</h2>
-            <p class="decision-intro">An AI suggestion can be plausible while the source evidence still disagrees. Open either review outcome to see where the decision changes.</p>
-            <div class="decision-ledger">
-              <details class="decision-row">
-                <summary><span class="decision-status positive">APPROVE</span><span>Source and suggestion agree</span></summary>
-                <p>The reviewer approves the suggested category. Retain the source and record the approval before publishing.</p>
-              </details>
-              <details class="decision-row">
-                <summary><span class="decision-status exception">RETURN</span><span>A second source contradicts the label</span></summary>
-                <p>Keep the record unpublished. Return the suggestion with the conflicting evidence for engineering review.</p>
-              </details>
+            <div data-terminal-type>
+            <h2>Walk through the project</h2>
+            <ol class="walkthrough-steps">
+              <li><strong>Start with the professional project</strong><p>See what I built at AtkinsRéalis and why the team needed a single place to look up licensing information.</p></li>
+              <li><strong>Inspect the pilot scorecard</strong><p>See how I’d compare classification quality and review time against manual review.</p></li>
+              <li><strong>Try the classification demo</strong><p>Select an asset, introduce conflicting evidence, then approve or return the suggested classification.</p></li>
+              <li><strong>Compare policy answers</strong><p>See why a fluent answer using an obsolete policy fails and what I’d check next.</p></li>
+            </ol>
             </div>
-            <div class="decision-actions">
-              <a class="button button-primary featured-link" href="case-intelligence.html#classification-demo">Try the classification demo <span aria-hidden="true">↗</span></a>
-              <nav class="decision-evidence" aria-label="Project evidence">
-                <a href="case-intelligence.html#work-context">Start with the professional project <span aria-hidden="true">↗</span></a> <a href="case-intelligence.html#pilot-scorecard">Inspect the pilot scorecard <span aria-hidden="true">↗</span></a> <a href="case-retrieval.html#answer-comparison">Compare policy answers <span aria-hidden="true">↗</span></a> <a href="case-intelligence.html#evidence">Open full project <span aria-hidden="true">↗</span></a>
-              </nav>
-            </div>
+            <a class="button button-primary featured-link" href="case-intelligence.html#evidence">Open full project <span aria-hidden="true">↗</span></a>
             <details class="project-analysis">
               <summary>Read the analysis behind the example</summary>
-            <dl>
+            <dl data-terminal-type>
               <dt>Problem</dt>
               <dd>Engineering software decisions depended on vendor, entitlement, project, and procurement records stored in different places.</dd>
               <dt>My work</dt>
@@ -100,31 +92,28 @@
             <span class="project-toggle" aria-hidden="true"></span>
           </summary>
           <div class="project-walkthrough">
-            <h2>Which charges can Finance post?</h2>
-            <p class="decision-intro">Both LIC-101 and LIC-102 have valid dollar amounts. Only one has enough evidence to post. Open a record to see why.</p>
-            <div class="decision-ledger">
-              <details class="decision-row">
-                <summary><span class="decision-status positive">ACCEPT</span><span>LIC-101 · $125.00</span></summary>
-                <p>Project P-410 is present and the charge passes validation. Finance can post $125.00.</p>
-              </details>
-              <details class="decision-row">
-                <summary><span class="decision-status exception">HOLD</span><span>LIC-102 · $84.00</span></summary>
-                <p>The API returns project_id: null. Python can validate the amount, but SQL keeps the charge out of the posting total until the owner is verified.</p>
-              </details>
-              <details class="decision-row">
-                <summary><span class="decision-status exception">REJECT</span><span>LIC-103 ×2 and LIC-104</span></summary>
-                <p>LIC-103 names two different projects under the same ID. Reject both until the source is reconciled. LIC-104 has a negative charge and fails validation.</p>
-              </details>
+            <div data-terminal-type>
+            <h2>Walk through the project</h2>
+            <ol class="walkthrough-steps">
+              <li><strong>Inspect the API response</strong><p>Find LIC-102 and check which field is missing.</p></li>
+              <li><strong>Follow the Python validation</strong><p>See how the script flags invalid values and identifies records with duplicate IDs.</p></li>
+              <li><strong>Read the SQL decision</strong><p>See why the missing owner holds LIC-102 and which charge is eligible to post.</p></li>
+              <li><strong>Check the reconciliation output</strong><p>Review all five dispositions and compare accepted, held, and rejected records.</p></li>
+            </ol>
             </div>
-            <div class="decision-actions">
-              <a class="button button-primary featured-link" href="case-data.html#api-reconciliation">Explore the reconciliation <span aria-hidden="true">↗</span></a>
-              <nav class="decision-evidence" aria-label="Project evidence">
-                <a href="samples/licenses.json">Inspect the API response <span aria-hidden="true">↗</span></a> <a href="case-data.html#python-validation">Follow the Python validation <span aria-hidden="true">↗</span></a> <a href="case-data.html#sql-decision">Read the SQL decision <span aria-hidden="true">↗</span></a> <a href="samples/reconciliation-result.json">Check the reconciliation output <span aria-hidden="true">↗</span></a>
-              </nav>
-            </div>
+          <figure class="skill-visual featured-result">
+            <figcaption>Reconciliation result for five sample records</figcaption>
+            <div class="reconciliation-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <ul class="reconciliation-legend">
+              <li><strong>1 accepted</strong> · eligible to post</li>
+              <li><strong>1 held</strong> · owner missing</li>
+              <li><strong>3 rejected</strong> · duplicate IDs or invalid charge</li>
+            </ul>
+          </figure>
+            <a class="button button-primary featured-link" href="case-data.html#api-reconciliation">Open full project <span aria-hidden="true">↗</span></a>
             <details class="project-analysis">
               <summary>Read the analysis behind the example</summary>
-            <dl>
+            <dl data-terminal-type>
               <dt>Problem</dt>
               <dd>A source system can confirm a license and amount while leaving Finance without enough evidence to charge a project.</dd>
               <dt>My work</dt>
@@ -158,31 +147,18 @@
             <span class="project-toggle" aria-hidden="true"></span>
           </summary>
           <div class="project-walkthrough">
-            <h2>When can automation proceed?</h2>
-            <p class="decision-intro">Compare three API responses. Each changes what the workflow may do next, and only a recorded human approval allows a simulated transfer.</p>
-            <div class="decision-ledger">
-              <details class="decision-row">
-                <summary><span class="decision-status positive">DRAFT</span><span>200 · License available</span></summary>
-                <p>Prepare the request and route it to the approver. The availability response grants permission to draft only.</p>
-              </details>
-              <details class="decision-row">
-                <summary><span class="decision-status exception">REVIEW</span><span>404 · License record missing</span></summary>
-                <p>Send the request for manual review. Preserve the missing-record response in the audit trail.</p>
-              </details>
-              <details class="decision-row">
-                <summary><span class="decision-status exception">RETRY</span><span>503 · Service unavailable</span></summary>
-                <p>Retry the read once. If it still fails, log the outage and escalate to manual review.</p>
-              </details>
+            <div data-terminal-type>
+            <h2>Walk through the project</h2>
+            <ol class="walkthrough-steps">
+              <li><strong>Read the API contract</strong><p>Compare how the workflow handles an available license, a missing record, and a temporary outage.</p></li>
+              <li><strong>Try an approval scenario</strong><p>Choose a scenario and advance the workflow. Inspect the gate before attempting execution.</p></li>
+              <li><strong>Inspect the audit trail</strong><p>After running a scenario, inspect what happened and whether the request was approved, blocked, or executed.</p></li>
+            </ol>
             </div>
-            <div class="decision-actions">
-              <a class="button button-primary featured-link" href="case-agent.html#approval-demo">Run the approval simulation <span aria-hidden="true">↗</span></a>
-              <nav class="decision-evidence" aria-label="Project evidence">
-                <a href="case-agent.html#api-contract">Read the API contract <span aria-hidden="true">↗</span></a> <a href="case-agent.html#agent-audit">Inspect the audit trail <span aria-hidden="true">↗</span></a> <a href="case-agent.html#api-contract">Open full project <span aria-hidden="true">↗</span></a>
-              </nav>
-            </div>
+            <a class="button button-primary featured-link" href="case-agent.html#api-contract">Open full project <span aria-hidden="true">↗</span></a>
             <details class="project-analysis">
               <summary>Read the analysis behind the example</summary>
-            <dl>
+            <dl data-terminal-type>
               <dt>Problem</dt>
               <dd>A licensing request can look routine even when the vendor record is missing, a budget limit applies, or an upstream service is down.</dd>
               <dt>My work</dt>
@@ -200,5 +176,5 @@
     <footer class="footer section-wrap portfolio-footer"><a class="wordmark" href="#top"><img class="site-logo" src="images/nb-logo.svg" width="35" height="39" alt="" decoding="async"><span>NICHOLAS BRYCE</span></a><span>© <span id="year"></span></span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
   <script src="home.js"></script>
-<script src="walkthrough-links.js"></script><script src="terminal.js"></script></body>
+<script src="project-motion.js"></script><script src="walkthrough-links.js"></script><script src="terminal.js"></script></body>
 </html>

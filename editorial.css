@@ -523,41 +523,27 @@
   margin-bottom: 18px;
 }
 .project-walkthrough h2 {
-  font-family: var(--terminal-display);
-  font-size: clamp(25px, 4vw, 36px);
-  font-weight: 400;
-  line-height: 1.1;
-  margin: 0;
+  font-family: var(--terminal-label);
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 0 0 8px;
 }
-.decision-intro { color: var(--muted); margin: 8px 0 18px; max-width: 66ch; }
-.decision-ledger {
-  background-color: #faf8f3;
-  background-image: radial-gradient(#8a81752c 1px, transparent 1px);
-  background-size: 9px 9px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
+.walkthrough-steps { margin: 0 0 18px; padding-inline-start: 1.7rem; }
+.walkthrough-steps li { padding-block: 6px; }
+.walkthrough-steps li::marker { color: var(--accent); font-weight: 700; }
+.walkthrough-steps p { color: var(--muted); margin: 3px 0 0; max-width: 70ch; }
+
+::highlight(project-untyped) { color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .featured-project[open] > summary .project-ascii,
+  .featured-project[open] .featured-result {
+    animation: project-image-in 2s ease-out both;
+  }
+  @keyframes project-image-in {
+    from { opacity: .12; }
+    to { opacity: 1; }
+  }
 }
-.decision-row + .decision-row { border-top: 1px solid var(--line); }
-.decision-row summary {
-  align-items: baseline;
-  cursor: pointer;
-  display: grid;
-  gap: 6px 14px;
-  grid-template-columns: 8ch minmax(0, 1fr) auto;
-  list-style: none;
-  padding: 11px 14px;
-}
-.decision-row summary::-webkit-details-marker { display: none; }
-.decision-row summary::after { color: var(--accent); content: "+"; }
-.decision-row[open] summary::after { content: "−"; }
-.decision-row summary:hover { background: #eeeae180; }
-.decision-status { font-size: .85rem; font-weight: 700; }
-.decision-status.positive { color: #245a5a; }
-.decision-status.exception { color: #85452d; }
-.decision-row p { color: var(--muted); margin: 0; max-width: 70ch; padding: 0 14px 14px; }
-.decision-actions { margin: 16px 0; }
-.decision-evidence { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: .83rem; }
-.decision-evidence a { color: var(--accent); text-underline-offset: .16em; }
 .featured-link { margin-block: 4px 6px; }
 .featured-project .project-analysis { margin-top: 12px; max-width: 72ch; }
 .featured-result { max-width: 540px; margin-bottom: 16px; }
